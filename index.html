@@ -3,2252 +3,425 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>P.J. Keating — The trusted name for over 100 years</title>
-<meta name="description" content="Asphalt, aggregates, recycled products and construction services across Massachusetts and Central Rhode Island. A CRH Company, since 1923.">
-<!-- ===========================================================================
-     EVERYTHING YOU EDIT LIVES HERE.
-     Change a string below and the page picks it up — no other file to touch,
-     nothing further down to hunt for. Keep the quotes; keep the commas.
-     Straight double quotes inside a string will break it: use “ ” or ’.
-     =========================================================================== -->
-<script>
-window.SITE = {
-
-  brand: {
-    red:     "#cf3931",   /* buttons, the nav dot, the 3D mark's edges */
-    redDeep: "#da2128",
-    ink:     "#232e3a",   /* headings and the photo scrims */
-    grey:    "#555b60"    /* body copy */
-  },
-
-  images: {
-    logo:         "https://www.pjkeating.com/hubfs/assets/images/logos/pj-keating-logo-small.png",
-    hero:         "https://www.pjkeating.com/hubfs/assets/images/billboard/homepage-header.jpg",
-    heroAlt:      "A P.J. Keating paving crew laying warm mix asphalt on a highway job.",
-    about:        "https://www.pjkeating.com/hubfs/513A0192.jpg",
-    aboutAlt:     "A P.J. Keating crew at work on a Massachusetts paving job.",
-    turntable:    "https://www.pjkeating.com/hubfs/Tandem%20Milling%20Worcester%20Airport.gif",
-    turntableAlt: "Tandem milling machines resurfacing the apron at Worcester Airport.",
-    location:     "https://www.pjkeating.com/hubfs/assets/images/billboard/quarry-location-billboard.jpg",
-    locationAlt:  "A P.J. Keating quarry, the working face cut back in benches.",
-    reveal:       "https://www.pjkeating.com/hubfs/513A0934.jpg",   /* painted in by the cursor */
-    contact:      "https://www.pjkeating.com/hubfs/assets/images/billboard/our-sotry.jpg",
-    contactAlt:   "A P.J. Keating asphalt plant at work, silos against the sky."
-  },
-
-  nav: {
-    links: [
-      { label: "Products & Services", href: "#audience" },
-      { label: "About Us",            href: "#about" },
-      { label: "Locations",           href: "#location" },
-      { label: "Careers",             href: "#numbers" }
-    ],
-    cta:     "Request a Quote",
-    ctaHref: "#contact"
-  },
-
-  hero: {
-    /* the giant word behind the photograph — it re-fits itself to any length */
-    wordmark: "keating",
-    headline: { dim: "The trusted name ", rest: "for over 100 years" },
-    sub:      "Asphalt, aggregates, recycled products and construction services across Massachusetts and Central Rhode Island.",
-    cta:      "Request a quote",
-    caption:  ["A CRH Company —", "safety, quality and integrity since 1923"]
-  },
-
-  about: {
-    eyebrow: "About P.J. Keating",
-    body:    "P.J. Keating, a CRH Company, is the primary supplier of asphalt, aggregates, recycled products and construction services in Massachusetts and Central Rhode Island. Since 1923, our team has been dedicated to creating stronger communities.",
-    highlights: [
-      { title: "Quality products",      desc: "Asphalt, aggregates and recycled materials manufactured to the highest standards and specifications." },
-      { title: "Construction services", desc: "Paving, milling and transportation, executed with precision and care." }
-    ],
-    cta:     "Learn more about us",
-    quote:   "“The trusted name for over 100 years.”",
-    quoteBy: "P.J. Keating, a CRH Company — serving MA & RI since 1923"
-  },
-
-  numbers: {
-    eyebrow: "By the numbers",
-    heading: "Built on safety, quality and integrity.",
-    sub:     "Five plants across Massachusetts and Central Rhode Island, supplying the infrastructure our communities are built on",
-    /* value must stay a number for the count-up; anything else renders as plain text */
-    stats: [
-      { value: "100",  label: "years of operation" },
-      { value: "5",    label: "plants across MA & RI" },
-      { value: "1923", label: "the year we started" }
-    ]
-  },
-
-  location: {
-    eyebrow: "Location",
-    body:    "Find a P.J. Keating location closest to you. Five plants — Cranston, Acushnet, Rochester, Lunenburg and Dracut — supplying asphalt, aggregates and recycled products across two states.",
-    cta:     "See all locations"
-  },
-
-  products: {
-    eyebrow: "Products & Services",
-    intro:   "P.J. Keating manufactures high-quality construction materials that are vital to the infrastructure throughout Massachusetts and Rhode Island — relied upon to perform to the highest standards and specifications.",
-    cards: [
-      { index: "01", title: "Aggregates",             desc: "Robust crushed stone aggregates for strong and durable construction foundations." },
-      { index: "02", title: "Asphalt",                desc: "Premium warm mix asphalt solutions that deliver resilient, enduring surfaces for all paving projects." },
-      { index: "03", title: "Recycled Products",      desc: "Sustainable, high-quality recycled materials for eco-friendly and efficient construction." },
-      { index: "04", title: "Construction Services",  desc: "Specialized paving, milling and transportation services that create and maintain the roadways connecting people and businesses." },
-      { index: "05", title: "Careers",                desc: "For over a century we have invested in our people — recruiting for rewarding careers, not just jobs." },
-      { index: "06", title: "Community & Engagement", desc: "Long-term relationships that have a lasting, positive impact on the communities where we work and live." }
-    ]
-  },
-
-  contact: {
-    eyebrow:  "Contact",
-    headline: { dim: "Looking to get in touch? ", rest: "Let us help you" },
-    body:     "If you’re ready to start a new project, or have questions about our products, services and career opportunities, let us help you. Sales: 978-582-5200.",
-    submit:   "Request a quote"
-  }
-
-};
-</script>
-<script type="importmap">
-{"imports":{
-  "three": "https://unpkg.com/three@0.185.0/build/three.module.js",
-  "three/addons/": "https://unpkg.com/three@0.185.0/examples/jsm/"
-}}
-</script>
-<style>
-/* ===========================================================================
-   FONTS — Google Sans Flex, self-hosted from the project bucket.
-   Two families on purpose: the static 24pt cuts for body/UI, and the variable
-   file (carrying opsz) for the 801px wordmark.
-   =========================================================================== */
-@font-face{font-family:"Google Sans Flex";font-weight:100;font-style:normal;font-display:swap;
-  src:url("https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/GoogleSansFlex_24pt-Thin.ttf") format("truetype")}
-@font-face{font-family:"Google Sans Flex";font-weight:300;font-style:normal;font-display:swap;
-  src:url("https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/GoogleSansFlex_24pt-Light.ttf") format("truetype")}
-@font-face{font-family:"Google Sans Flex";font-weight:400;font-style:normal;font-display:swap;
-  src:url("https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/GoogleSansFlex_24pt-Regular.ttf") format("truetype")}
-@font-face{font-family:"Google Sans Flex";font-weight:500;font-style:normal;font-display:swap;
-  src:url("https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/GoogleSansFlex_24pt-Medium.ttf") format("truetype")}
-@font-face{font-family:"Google Sans Flex Display";font-weight:1 1000;font-style:normal;font-display:swap;
-  src:url("https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/GoogleSansFlex-Variable-latin.woff2") format("woff2")}
-
-/* ===========================================================================
-   TOKENS
-   =========================================================================== */
-:root{
-  /* primitives — sampled from pjkeating.com */
-  --white:#ffffff;
-  --white-85:rgba(255,255,255,0.85);
-  --white-50:rgba(255,255,255,0.5);
-  --black:#000000;
-  --black-50:rgba(0,0,0,0.5);
-  --black-10:rgba(0,0,0,0.1);
-  --grey-100:#ededed;                   /* icon tiles, media placeholder */
-  --grey-150-80:rgba(237,237,237,0.8);  /* nav bar + glass cards + scrubber */
-
-  /* brand */
-  --pjk-red:#cf3931;        /* the site's primary button + accent */
-  --pjk-red-deep:#da2128;   /* the logo red */
-  --pjk-ink:#232e3a;        /* deepest neutral — headings */
-  --pjk-grey:#555b60;       /* body copy */
-  --pjk-mist:#d8d9d9;
-
-  /* the same six-stop ramp, re-tinted to the brand neutrals */
-  --backdrop-hero:linear-gradient(to bottom,
-    rgb(35,46,58) 0%,
-    rgb(53,66,79) 21.154%,
-    rgb(85,91,96) 49.529%,
-    rgb(120,126,131) 59.513%,
-    rgb(160,165,169) 69.496%,
-    rgb(216,217,217) 89.464%);
-
-  --wordmark-fill:linear-gradient(to bottom,
-    rgba(255,255,255,1) 0%, rgba(255,255,255,0) 82.23%);
-
-  /* type scale — 16 / 20 / 36 / 80 / 801.395 px on the 1440 frame */
-  --text-body:1rem;
-  --text-lead:1.25rem;
-  --text-title:2.25rem;
-  --text-display:5rem;
-  --text-wordmark:34.6875rem;
-  --leading-flat:1;
-  --leading-body:1.2;
-
-  --radius-control:0.375rem;
-  --radius-button:0.5rem;
-  --radius-card:0.625rem;
-
-  --blur-nav:0.625rem;
-  --blur-panel:2.34375rem;
-
-  --duration-fast:150ms;
-  --duration-normal:250ms;
-  --duration-slow:700ms;
-  --ease-entrance:cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* ===========================================================================
-   ADAPTIVE GRID — root font-size ladder. 16 * 100 / 1440 = 1.111111vw.
-   =========================================================================== */
-html{font-size:1.111111vw}
-@media (max-width:1279px){html{font-size:16px}}
-@media (max-width:539px){html{font-size:3.72093vw}}
-
-/* ===========================================================================
-   BASE
-   =========================================================================== */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-html.is-locked{overflow:hidden}
-body{
-  margin:0;
-  background:#ffffff;
-  color:var(--pjk-ink);
-  font-family:"Google Sans Flex",ui-sans-serif,system-ui,sans-serif;
-  font-weight:400;
-  line-height:var(--leading-body);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-main{width:100%;overflow-x:clip}
-img,video,canvas,svg{display:block}
-img,video{max-width:100%}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3,p,figure,blockquote,dl,dt,dd{margin:0}
-ul{margin:0;padding:0;list-style:none}
-:focus-visible{outline:2px solid #000;outline-offset:2px}
-
-/* Figma trims text boxes to cap/alphabetic. Reproduce geometrically:
-   ascent .9625em, descent .2875em, cap height .725em. */
-.trim-flat{margin-block:-0.1125em -0.1625em}
-.trim-body{margin-block:-0.2125em -0.2625em}
-
-.hl-desc,.aud-intro,.num-sub,.card-desc,.quote-card .a{color:var(--pjk-grey)}
-.hero-sub,.hero-caption,.loc-eyebrow,.ct-eyebrow{color:#fff}
-
-.sr-only{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);
-  white-space:nowrap;border:0;
-}
-
-.skip-link{
-  position:fixed;left:0.75rem;top:0.75rem;z-index:200;
-  background:var(--pjk-red);color:#fff;border-radius:var(--radius-button);
-  padding:0.75rem 1.25rem;font-size:var(--text-body);font-weight:500;
-  transform:translateY(-200%);
-}
-.skip-link:focus-visible{transform:translateY(0)}
-
-/* Asset failure banner — a missing asset must not read as a blank canvas. */
-.asset-errors{
-  position:fixed;left:0;right:0;bottom:0;z-index:150;
-  background:#000;color:#fff;font-size:0.875rem;line-height:1.4;
-  padding:0.75rem 1rem;max-height:40vh;overflow:auto;
-}
-.asset-errors:empty{display:none}
-.asset-errors p{margin-bottom:0.375rem}
-.asset-errors code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.85}
-
-/* ===========================================================================
-   WORD SPLIT
-   =========================================================================== */
-.split-words{
-  display:flex;flex-wrap:wrap;column-gap:0.2245em;row-gap:0;
-  align-items:flex-start;
-}
-.split-words.is-center{justify-content:center}
-.split-words.is-nowrap{flex-wrap:nowrap !important}
-.split-words .word{display:inline-block;will-change:transform,opacity}
-.dim{color:var(--white-50)}
-
-/* ===========================================================================
-   CTA BUTTON — one shape, four widths
-   =========================================================================== */
-.btn{
-  position:relative;display:flex;align-items:center;justify-content:space-between;
-  height:3rem;border-radius:var(--radius-button);background:var(--pjk-red);
-  padding:0.25rem 0.25rem 0.25rem 1.5rem;gap:1.5rem;overflow:hidden;
-  border:0;cursor:pointer;width:100%;
-  transition:transform var(--duration-normal) var(--ease-entrance);
-}
-.btn:hover{transform:translateY(-1px)}
-.btn-label{
-  position:relative;font-size:var(--text-body);font-weight:500;color:#fff;
-  white-space:nowrap;line-height:var(--leading-body);
-  margin-block:-0.2125em -0.2625em;
-}
-.btn-tile{
-  position:relative;flex:none;width:2.5rem;height:2.5rem;
-  border-radius:var(--radius-control);background:#fff;color:var(--pjk-red);
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
-}
-.btn-tile svg{
-  position:absolute;width:1.125rem;height:auto;
-  transition:transform var(--duration-normal) var(--ease-entrance);
-}
-.btn-tile svg:nth-of-type(1){transform:translateX(0)}
-.btn-tile svg:nth-of-type(2){transform:translateX(-220%)}
-.btn:hover .btn-tile svg:nth-of-type(1){transform:translateX(220%)}
-.btn:hover .btn-tile svg:nth-of-type(2){transform:translateX(0)}
-.btn-sheen{
-  position:absolute;inset-block:0;left:-33.333%;width:33.333%;
-  transform:skewX(-12deg);background:rgba(255,255,255,0.2);
-  filter:blur(4px);pointer-events:none;
-  transition:transform var(--duration-slow) var(--ease-entrance);
-}
-.btn:hover .btn-sheen{transform:skewX(-12deg) translateX(400%)}
-
-/* ===========================================================================
-   THE SPLIT WORDMARK
-   The gradient lives on each letter's inner span — on the wrapper, a
-   transformed child composites straight out of the mask and paints nothing.
-   No will-change here: promoting a letter to its own layer does the same.
-   =========================================================================== */
-.wm-word{
-  display:inline-block;
-  font-family:"Google Sans Flex Display","Google Sans Flex",sans-serif;
-  font-size:var(--text-wordmark);
-  font-weight:100;
-  line-height:var(--leading-flat);
-  white-space:nowrap;
-}
-.wm-entrance,.wm-scrub{display:inline-block}
-.wm-ink{
-  display:inline-block;
-  background-image:var(--wordmark-fill);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-/* The card reveal goes on the contents, never on the card: a filter or an
-   opacity below 1 on an ancestor makes a backdrop root and the glass dies. */
-.card-body{
-  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;
-}
-
-/* ===========================================================================
-   PARALLAX MEDIA
-   =========================================================================== */
-.pm{position:absolute;inset:0;overflow:hidden}
-.pm-layer{position:absolute;left:0;width:100%;top:-10%;bottom:-10%}
-.pm[data-anchor="start"] .pm-layer{top:0;bottom:0}
-.pm[data-anchor="start-raised"] .pm-layer{top:-20%;bottom:0}
-.pm img{width:100%;height:100%;object-fit:cover}
-
-/* ===========================================================================
-   PRELOADER
-   =========================================================================== */
-.curtain{
-  position:fixed;inset:0;z-index:100;background:#ffffff;pointer-events:none;
-}
-.curtain-count-box{
-  position:absolute;left:2.5rem;right:2.5rem;bottom:2.5rem;height:5rem;overflow:hidden;
-}
-.curtain-count{
-  position:absolute;bottom:0;white-space:nowrap;
-  font-size:var(--text-display);font-weight:300;line-height:1;color:#000;
-}
-</style>
-<style>
-/* ===========================================================================
-   NAV — collapsed by default (below lg), full row from 1280 up
-   =========================================================================== */
-/* centred with margin auto, not translateX: the entrance spring writes
-   `transform` on this element and would otherwise knock it off centre. */
-.nav{
-  position:fixed;left:0;right:0;top:0.75rem;margin-inline:auto;z-index:50;
-  width:calc(100% - 1.5rem);
-}
-.nav-row{
-  display:flex;align-items:center;justify-content:space-between;gap:2.5rem;
-  padding:0.25rem;border-radius:var(--radius-button);
-  background:var(--grey-150-80);
-  -webkit-backdrop-filter:blur(var(--blur-nav));
-  backdrop-filter:blur(var(--blur-nav));
-}
-.nav-logo{
-  display:flex;align-items:center;justify-content:center;flex:none;
-  height:2.75rem;padding-inline:0.625rem;border-radius:var(--radius-control);background:#fff;color:#000;
-  transition:transform var(--duration-fast) var(--ease-entrance);
-}
-.nav-logo:hover{transform:scale(1.05)}
-.nav-logo img{height:1.75rem;width:auto}
-.nav-links{display:none;gap:2rem;align-items:center}
-.nav-links a{
-  font-size:var(--text-body);font-weight:300;color:#000;line-height:var(--leading-body);
-  margin-block:-0.2125em -0.2625em;
-  transition:opacity var(--duration-fast) var(--ease-entrance);
-}
-.nav-links a:hover{opacity:0.6}
-.nav-links a:focus-visible{outline-offset:4px}
-.nav-cta{
-  display:none;align-items:center;gap:0.5rem;flex:none;
-  height:2.75rem;border-radius:var(--radius-control);background:#fff;
-  padding:0.75rem 1.25rem;
-  transition:transform var(--duration-fast) var(--ease-entrance);
-}
-.nav-cta:hover{transform:scale(1.03)}
-.nav-cta .dot{width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--pjk-red-deep);flex:none}
-.nav-cta span:last-child{font-size:var(--text-body);font-weight:500;line-height:var(--leading-body)}
-.nav-burger{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.375rem;
-  flex:none;width:2.75rem;height:2.75rem;border-radius:var(--radius-control);
-  background:#fff;border:0;cursor:pointer;padding:0;
-}
-.nav-burger i{
-  display:block;width:1.25rem;height:1px;background:#000;
-  transition:transform var(--duration-fast) var(--ease-entrance);
-}
-.nav-burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
-.nav-burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-.nav-panel{
-  display:flex;flex-direction:column;gap:1.25rem;
-  margin-top:0.5rem;padding:1.5rem;border-radius:var(--radius-button);
-  background:var(--grey-150-80);
-  -webkit-backdrop-filter:blur(var(--blur-nav));
-  backdrop-filter:blur(var(--blur-nav));
-}
-.nav-panel[hidden]{display:none}
-.nav-panel a{font-size:var(--text-lead);font-weight:300}
-
-/* ===========================================================================
-   SECTIONS — stacked, self-sizing document below 1280
-   =========================================================================== */
-.section{position:relative;padding:5rem 1.25rem}
-#location,#contact{padding-block:6rem}
-
-/* --- hero ---------------------------------------------------------------- */
-.hero{
-  position:relative;min-height:100svh;overflow:hidden;
-  background-image:var(--backdrop-hero);
-  padding:7rem 1.25rem 10rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-}
-.hero-media{z-index:10;pointer-events:none}
-/* Daylight photography under white type. AERRA's originals were dusk and night
-   frames that carried white copy on their own; P.J. Keating's are bright, so
-   every full-bleed block that sets type in white gets a scrim. */
-.hero-media::after,
-#contact .pm::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,
-    rgba(35,46,58,0.62) 0%,
-    rgba(35,46,58,0.28) 42%,
-    rgba(35,46,58,0.20) 65%,
-    rgba(35,46,58,0.45) 100%);
-}
-/* inside the parallax layer, between the photograph and the reveal canvas */
-.pm-scrim{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,
-    rgba(35,46,58,0.70) 0%,
-    rgba(35,46,58,0.42) 45%,
-    rgba(35,46,58,0.30) 70%,
-    rgba(35,46,58,0.55) 100%);
-}
-#contact .pm::after{
-  background:linear-gradient(to bottom,
-    rgba(35,46,58,0.66) 0%,
-    rgba(35,46,58,0.34) 40%,
-    rgba(35,46,58,0.26) 62%,
-    rgba(35,46,58,0.30) 100%);
-}
-.wordmark{display:none}
-.hero-inner{
-  position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;
-  text-align:center;gap:1.75rem;width:100%;
-}
-.hero-h1{
-  font-size:var(--text-title);font-weight:300;line-height:var(--leading-body);color:#fff;
-}
-.hero-sub{font-size:var(--text-lead);line-height:var(--leading-body);color:#fff}
-.hero-cta{width:12.875rem;max-width:100%}
-.hero-caption{font-size:var(--text-lead);color:#fff}
-
-/* --- about --------------------------------------------------------------- */
-#about{display:flex;flex-direction:column;gap:2rem}
-.about-eyebrow{font-size:var(--text-lead);color:#000}
-.about-h2{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.about-divider{height:1px;width:100%;background:var(--black-10)}
-.hl-icon{position:relative;border-radius:var(--radius-card);background:var(--grey-100);color:#000}
-.hl-icon.is-circle{width:4.5rem;height:4.5rem}
-.hl-icon.is-circle svg{position:absolute;inset:0;width:100%;height:100%}
-.hl-icon.is-triangle{width:4.1875rem;height:4.1875rem}
-.hl-icon.is-triangle svg{position:absolute;left:0.75rem;top:0.75rem;width:2.6875rem;height:2.5625rem}
-.hl.is-circle .hl-title{margin-top:2rem}
-.hl.is-triangle .hl-title{margin-top:2.3125rem}
-.hl-title{font-size:var(--text-lead)}
-.hl-desc{margin-top:1rem;font-size:var(--text-body);font-weight:300}
-.about-cta{width:20.75rem;max-width:100%}
-.about-photo{
-  position:relative;overflow:hidden;border-radius:var(--radius-card);
-  aspect-ratio:561/683;background:var(--grey-100);
-}
-.quote-card{
-  position:absolute;left:1.875rem;bottom:1.875rem;
-  height:8.125rem;width:31.375rem;max-width:calc(100% - 3.75rem);
-  padding:1.875rem;border-radius:var(--radius-button);background:#ffffff;
-}
-.quote-card blockquote{width:22.5rem;max-width:100%}
-.quote-card .q{font-size:var(--text-lead)}
-.quote-card .a{margin-top:1rem;font-size:var(--text-body);font-weight:300}
-.quote-glyph{position:absolute;right:1.875rem;top:1.875rem;width:1.1875rem;height:0.875rem;color:#000}
-
-/* --- turntable ----------------------------------------------------------- */
-.turntable{
-  position:relative;overflow:hidden;border-radius:var(--radius-card);
-  background:var(--grey-100);aspect-ratio:789/683;
-  cursor:default;user-select:none;-webkit-user-select:none;touch-action:pan-y;
-}
-.turntable:has(video){cursor:grab}
-.turntable-media{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
-}
-.turntable.is-grabbing{cursor:grabbing}
-.turntable video{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
-}
-.scrubber{
-  position:absolute;left:1.6875rem;right:1.6875rem;bottom:1.875rem;height:2.1875rem;
-  border-radius:9999px;background:var(--grey-150-80);
-  -webkit-backdrop-filter:blur(var(--blur-nav));
-  backdrop-filter:blur(var(--blur-nav));
-  padding-inline:1.5625rem;display:flex;align-items:center;cursor:ew-resize;
-  touch-action:none;
-}
-.scrub-track{position:relative;height:1px;width:100%;background:#fff}
-.scrub-handle{
-  position:absolute;top:50%;left:0;height:0.6875rem;width:2.375rem;
-  border-radius:9999px;border:1px solid #fff;background:#000;
-  transform:translate(-50%,-50%);
-}
-
-/* --- numbers ------------------------------------------------------------- */
-#numbers{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
-.num-eyebrow{font-size:var(--text-lead)}
-.num-h2{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.num-sub{font-size:var(--text-body);font-weight:300}
-.stats{display:flex;flex-direction:column;gap:2rem;width:100%;margin-top:1.5rem}
-.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
-.stat dt{font-size:var(--text-display);font-weight:300;line-height:var(--leading-body)}
-.stat dd{font-size:var(--text-lead)}
-
-/* --- location ------------------------------------------------------------ */
-#location{overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;background:#0d1218}
-.loc-media{z-index:0}
-.loc-media .pm-layer{overflow:hidden}
-.reveal-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-:where(#location) > :where(:not(.pm)){position:relative;z-index:10}
-.loc-eyebrow{font-size:var(--text-lead)}
-.loc-h2{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.loc-cta{width:14rem;max-width:100%;margin-top:2rem}
-
-/* --- audience ------------------------------------------------------------ */
-#audience{overflow:hidden;display:flex;flex-direction:column;gap:2rem}
-.mark-host{
-  position:absolute;inset-block:0;left:50%;transform:translateX(-50%);
-  width:30rem;max-width:100%;z-index:0;pointer-events:none;
-}
-.mark-host canvas{width:100%;height:100%}
-.aud-eyebrow{font-size:var(--text-lead)}
-.aud-intro{font-size:var(--text-body);font-weight:300}
-.aud-grid{position:relative;z-index:10;display:grid;grid-template-columns:1fr;gap:0.5rem}
-.cell-empty{display:none}
-.card{
-  display:flex;flex-direction:column;justify-content:space-between;
-  border-radius:var(--radius-card);background:var(--grey-150-80);
-  -webkit-backdrop-filter:blur(var(--blur-nav));
-  backdrop-filter:blur(var(--blur-nav));
-  padding:1.5rem;min-height:15rem;
-}
-.card-head{display:flex;flex-direction:column;gap:1.5rem}
-.card-index{font-size:var(--text-lead);color:var(--black-50)}
-.card-title{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.card-desc{font-size:var(--text-lead)}
-
-/* --- contact ------------------------------------------------------------- */
-#contact{overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;background:#12161a}
-:where(#contact) > :where(:not(.pm)){position:relative;z-index:10;width:100%}
-.ct-eyebrow{font-size:var(--text-body)}
-.ct-h2{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.ct-panel{
-  margin-top:2rem;padding:1.5rem;border-radius:var(--radius-card);
-  background:var(--white-85);
-  -webkit-backdrop-filter:blur(var(--blur-panel));
-  backdrop-filter:blur(var(--blur-panel));
-  color:#000;display:flex;flex-direction:column;gap:2.5rem;text-align:left;
-}
-.ct-body{font-size:var(--text-title);font-weight:300;line-height:var(--leading-body)}
-.ct-form{display:flex;flex-direction:column;gap:1.875rem;width:100%}
-.ct-fields{display:flex;flex-direction:column;gap:1.875rem}
-.field{flex:1;border-bottom:1px solid #000;padding-bottom:0.75rem}
-.field input{
-  width:100%;background:transparent;border:0;outline:none;
-  font-size:var(--text-lead);line-height:var(--leading-body);
-}
-.field input::placeholder{color:#000;opacity:1}
-.field input:focus::placeholder{color:var(--black-50)}
-
-/* ===========================================================================
-   TABLET — 540 and up
-   =========================================================================== */
-@media (min-width:540px){
-  .stats{flex-direction:row;gap:0.625rem}
-  .stat{flex:1}
-  .aud-grid{grid-template-columns:repeat(2,1fr)}
-  .ct-fields{flex-direction:row;gap:1.875rem}
-}
-</style>
-<style>
-/* ===========================================================================
-   THE 1440 FIGMA BOARD — every child absolutely placed at its frame coordinate
-   =========================================================================== */
-@media (min-width:1280px){
-  /* nav */
-  .nav{width:max-content}
-  .nav-row{justify-content:flex-start}
-  .nav-links{display:flex}
-  .nav-cta{display:flex}
-  .nav-burger{display:none}
-  .nav-panel{display:none !important}
-
-  .section{padding:0}
-
-  /* --- hero (0 → 1514) -------------------------------------------------- */
-  .hero{display:block;padding:0;height:94.625rem;min-height:100svh}
-  .hero-inner{display:block;position:static;text-align:left;gap:0}
-  /* z-index 15, not 5: the spec puts the wordmark behind a cut-out building.
-     P.J. Keating's photography is full-frame, so behind it means invisible —
-     it rides over the photo instead, held back by its own fade-to-nothing fill. */
-  .wordmark{
-    display:block;position:absolute;left:-7.125rem;top:27.9375rem;width:104.3125rem;
-    text-align:center;pointer-events:none;z-index:15;
-  }
-  .hero-h1,.hero-sub,.hero-cta,.hero-caption{z-index:20}
-  .hero-h1{
-    position:absolute;left:19.6875rem;top:9.625rem;width:50.625rem;
-    font-size:var(--text-display);font-weight:300;line-height:var(--leading-flat);
-    text-align:center;color:#fff;
-  }
-  .hero-sub{
-    position:absolute;left:28.4375rem;top:21.1875rem;width:33.125rem;
-    text-align:center;font-size:var(--text-lead);line-height:var(--leading-body);color:#fff;
-  }
-  .hero-cta{position:absolute;left:38.5625rem;top:26.6875rem;width:12.875rem}
-  .hero-caption{
-    position:absolute;left:31.625rem;top:85.375rem;width:26.75rem;
-    text-align:center;font-size:var(--text-lead);color:#fff;
-  }
-
-  /* --- about (1514 → 2849) ---------------------------------------------- */
-  #about{display:block;height:83.4375rem;gap:0}
-  .about-eyebrow{position:absolute;left:2.5rem;top:6.25rem;width:10.375rem}
-  .about-h2{position:absolute;left:38.1875rem;top:6.25rem;width:49.3125rem}
-  .about-divider{position:absolute;left:2.5rem;top:22.375rem;width:85rem;height:1px}
-  .hl-1{position:absolute;left:2.5rem;top:26.125rem;width:17.625rem}
-  .hl-2{position:absolute;left:38.1875rem;top:26.125rem;width:14.6875rem}
-  .about-cta{position:absolute;left:66.75rem;top:33.875rem;width:20.75rem}
-  .about-photo{
-    position:absolute;left:2.5rem;top:40.75rem;height:42.6875rem;width:35.0625rem;
-    aspect-ratio:auto;
-  }
-  .turntable{
-    position:absolute;left:38.1875rem;top:40.75rem;height:42.6875rem;width:49.3125rem;
-    aspect-ratio:auto;
-  }
-
-  /* --- numbers (2849 → 3421) -------------------------------------------- */
-  #numbers{display:block;height:35.75rem;gap:0;text-align:left}
-  .num-eyebrow{position:absolute;left:0;right:0;top:6.25rem;text-align:center}
-  .num-h2{
-    position:absolute;left:23.125rem;top:9.75rem;width:43.8125rem;text-align:center;
-  }
-  .num-sub{position:absolute;left:33.1875rem;top:14.375rem;width:23.6875rem;text-align:center}
-  .stats{
-    position:absolute;left:6.875rem;top:20.25rem;width:76.25rem;margin-top:0;
-    flex-direction:row;gap:0.625rem;
-  }
-  .stat{width:25rem;flex:none}
-
-  /* --- location (3421 → 4379) ------------------------------------------- */
-  #location{display:block;height:59.875rem;gap:0;text-align:left}
-  .loc-eyebrow{position:absolute;left:0;right:0;top:6.25rem;text-align:center}
-  .loc-h2{
-    position:absolute;left:5.125rem;top:9.75rem;width:79.8125rem;text-align:center;color:#fff;
-  }
-  .loc-cta{position:absolute;left:38rem;top:50.625rem;width:14rem;margin-top:0}
-
-  /* --- audience (4379 → 6073) ------------------------------------------- */
-  #audience{display:block;height:105.875rem;gap:0}
-  .aud-eyebrow{position:absolute;left:2.5rem;top:6.25rem;width:9.0625rem}
-  .aud-intro{position:absolute;left:59.5rem;top:6.25rem;width:27.9375rem}
-  .aud-grid{
-    position:absolute;left:2.5rem;top:14.25rem;height:85.375rem;width:85rem;
-    grid-template-columns:repeat(3,1fr);
-    grid-template-rows:repeat(3,1fr);
-    gap:0.5rem;
-  }
-  .cell-empty{display:block}
-  .card{padding:1.875rem;min-height:0}
-
-  /* --- contact (6073 → 7199) -------------------------------------------- */
-  #contact{display:block;height:70.375rem;gap:0;text-align:left}
-  .ct-eyebrow{position:absolute;left:0;right:0;top:5.625rem;text-align:center;font-size:var(--text-body)}
-  .ct-h2{
-    position:absolute;left:16.125rem;top:8.625rem;width:57.75rem;text-align:center;
-    font-size:var(--text-display);line-height:var(--leading-flat);color:#fff;
-  }
-  .ct-panel{
-    position:absolute;left:2.5rem;top:46.875rem;height:21.5rem;width:85rem;
-    margin-top:0;padding:1.875rem;gap:6.25rem;
-  }
-  .ct-body{width:63.5625rem}
-  .ct-form{width:81.25rem}
-  .ct-fields{flex-direction:row;gap:1.875rem}
-}
-
-/* Reveal targets start hidden; the spring engine writes the settled state.
-   Under reduced motion the engine resolves instantly, so they still end visible. */
-[data-reveal]{opacity:0}
-</style>
-<noscript><style>[data-reveal]{opacity:1 !important}.curtain{display:none}.wordmark .wm-entrance{opacity:1 !important}</style></noscript>
+<title>Commercial Paving Materials & Services in Massachusetts | P.J. Keating</title>
+<meta name="description" content="P.J. Keating is a primary supplier of asphalt, aggregates, recycled products and construction services across Massachusetts and Central Rhode Island. A CRH Company, since 1923.">
+<link rel="canonical" href="https://www.pjkeating.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commercial Paving Materials & Services in Massachusetts | P.J. Keating">
+<meta property="og:description" content="P.J. Keating is a primary supplier of asphalt, aggregates, recycled products and construction services across Massachusetts and Central Rhode Island. A CRH Company, since 1923.">
+<meta property="og:image" content="https://www.pjkeating.com/hubfs/assets/images/billboard/homepage-header.jpg">
+<meta name="theme-color" content="#232e3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body class="">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<!-- ============================ PRELOADER ============================ -->
-<div class="curtain" id="curtain" aria-hidden="true">
-  <div class="curtain-count-box"><span class="curtain-count" id="curtain-count">0%</span></div>
+<div class="utility">
+  <div class="wrap utility-inner">
+    <p class="utility-tag">A CRH Company &mdash; safety, quality and integrity since 1923</p>
+    <p class="utility-contact">
+      <a href="tel:+19785825200">Sales: 978-582-5200</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="tel:+18004414119">800-441-4119</a>
+    </p>
+  </div>
 </div>
-
-<!-- ============================== NAV ================================ -->
-<header class="nav" id="nav" data-reveal>
-  <nav class="nav-row" aria-label="Primary">
-    <a class="nav-logo" href="/" aria-label="P.J. Keating — home">
-      <img src="https://www.pjkeating.com/hubfs/assets/images/logos/pj-keating-logo-small.png" width="138" height="80"
-           alt="P.J. Keating, a CRH Company" crossorigin="anonymous" data-asset>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="P.J. Keating Company — home">
+      <img class="brand-mark" src="https://www.pjkeating.com/hubfs/assets/images/logos/pj-keating-logo-small.png" alt="P.J. Keating Company" width="180" height="52"
+           onerror="this.classList.add('is-missing')">
+      <span class="brand-fallback" aria-hidden="true">P.J. <strong>KEATING</strong></span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#audience">Products &amp; Services</a></li>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#location">Locations</a></li>
-      <li><a href="#numbers">Careers</a></li>
-    </ul>
-    <a class="nav-cta" href="#contact"><span class="dot"></span><span>Request a Quote</span></a>
-    <button class="nav-burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-      <i></i><i></i>
-    </button>
-  </nav>
-  <div class="nav-panel" id="nav-panel" hidden>
-    <a href="#audience">Products &amp; Services</a>
-    <a href="#about">About Us</a>
-    <a href="#location">Locations</a>
-    <a href="#numbers">Careers</a>
-    <a href="#contact">Request a Quote</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item has-mega">
+          <a class="nav-link nav-toggle" href="/products/" aria-expanded="false">
+            Products &amp; Services<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+          <div class="mega">
+            <ul class="mega-list">
+              <li><a class="mega-link" href="/products/crushed-stone-base-materials/">
+                <span class="mega-link-label">Aggregates</span>
+                <span class="mega-link-desc">Crushed stone, sand &amp; gravel</span>
+              </a></li>
+              <li><a class="mega-link" href="/products/asphalt/">
+                <span class="mega-link-label">Asphalt</span>
+                <span class="mega-link-desc">Hot mix and warm mix</span>
+              </a></li>
+              <li><a class="mega-link" href="/products/recycle/">
+                <span class="mega-link-label">Recycled Products</span>
+                <span class="mega-link-desc">RAP, RAS and crushed concrete</span>
+              </a></li>
+              <li><a class="mega-link" href="/products/construction-services/">
+                <span class="mega-link-label">Construction Services</span>
+                <span class="mega-link-desc">Paving, milling and trucking</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/locations/">Locations</a>
+        </li>
+        <li class="nav-item has-mega">
+          <a class="nav-link nav-toggle" href="/about/" aria-expanded="false">
+            About<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+          <div class="mega">
+            <ul class="mega-list">
+              <li><a class="mega-link" href="/about/">
+                <span class="mega-link-label">Safety. Quality. Integrity.</span>
+                <span class="mega-link-desc">Our core values</span>
+              </a></li>
+              <li><a class="mega-link" href="/about/our-story/">
+                <span class="mega-link-label">Our Story</span>
+                <span class="mega-link-desc">A century of building</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item has-mega">
+          <a class="nav-link nav-toggle" href="/resources/" aria-expanded="false">
+            Resources<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+          <div class="mega">
+            <ul class="mega-list">
+              <li><a class="mega-link" href="/resources/materials-calculators/">
+                <span class="mega-link-label">Materials Calculators</span>
+                <span class="mega-link-desc">Estimate tonnage</span>
+              </a></li>
+              <li><a class="mega-link" href="/resources/product-data-sheets/">
+                <span class="mega-link-label">Product Data Sheets</span>
+                <span class="mega-link-desc">Gradations and specs</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/careers/">Careers</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="/contact-us/">Contact Us</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
-
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <ul class="m-list">
+    <li class="m-group">
+            <button class="m-toggle" type="button" aria-expanded="false">Products &amp; Services
+              <svg class="chev" width="12" height="8" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <ul class="m-sub"><li><a href="/products/crushed-stone-base-materials/">Aggregates</a></li><li><a href="/products/asphalt/">Asphalt</a></li><li><a href="/products/recycle/">Recycled Products</a></li><li><a href="/products/construction-services/">Construction Services</a></li></ul>
+          </li>
+    <li><a href="/locations/">Locations</a></li>
+    <li class="m-group">
+            <button class="m-toggle" type="button" aria-expanded="false">About
+              <svg class="chev" width="12" height="8" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <ul class="m-sub"><li><a href="/about/">Safety. Quality. Integrity.</a></li><li><a href="/about/our-story/">Our Story</a></li></ul>
+          </li>
+    <li class="m-group">
+            <button class="m-toggle" type="button" aria-expanded="false">Resources
+              <svg class="chev" width="12" height="8" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <ul class="m-sub"><li><a href="/resources/materials-calculators/">Materials Calculators</a></li><li><a href="/resources/product-data-sheets/">Product Data Sheets</a></li></ul>
+          </li>
+    <li><a href="/careers/">Careers</a></li>
+    <li><a href="/contact-us/">Contact Us</a></li>
+  </ul>
+  <div class="m-foot">
+    <a class="btn btn-primary" href="tel:+19785825200">Call 978-582-5200</a>
+  </div>
+</div>
 <main id="main">
 
-<!-- ============================== HERO =============================== -->
-<section class="hero section" id="hero">
-  <div class="pm hero-media" data-parallax data-anchor="start-raised" data-start="top top" data-end="bottom top">
-    <div class="pm-layer">
-      <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/homepage-header.jpg" width="1340" height="1005"
-           alt="A P.J. Keating paving crew laying warm mix asphalt on a highway job."
-           fetchpriority="high" decoding="async" crossorigin="anonymous" data-asset>
+<section class="hero">
+  <img class="hero-img" src="https://www.pjkeating.com/hubfs/assets/images/billboard/homepage-header.jpg"
+       alt="A P.J. Keating paving crew laying warm mix asphalt on a highway job."
+       loading="eager" decoding="async" onerror="this.classList.add('is-missing')">
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow is-light">A CRH Company &mdash; since 1923</p>
+    <h1 class="hero-title">The trusted name<br><span class="hero-title-em">for over 100 years</span></h1>
+    <p class="hero-sub">Asphalt, aggregates, recycled products and construction services across
+      Massachusetts and Central Rhode Island.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact-us/">Request a Quote</a>
+      <a class="btn btn-ghost" href="/products/">Explore products &amp; services</a>
     </div>
   </div>
+  <div class="hero-values">
+    <div class="wrap hero-values-inner">
+      <span>Safety</span><span>Quality</span><span>Integrity</span>
+    </div>
+  </div>
+</section>
 
-  <div class="wordmark" id="wordmark" role="img" aria-label="keating"></div>
-
-  <div class="hero-inner">
-    <h1 class="hero-h1 split trim-flat" data-split="hero" data-stagger="45" data-out="40" data-center="1">
-      <span class="split-plain"><span class="dim">The trusted name </span>for over 100 years</span>
-    </h1>
-    <p class="hero-sub" data-reveal>Asphalt, aggregates, recycled products and construction services across Massachusetts and Central Rhode Island.</p>
-    <div class="hero-cta" data-reveal>
-      <a class="btn" href="#contact">
-        <span class="btn-sheen"></span>
-        <span class="btn-label">Request a quote</span>
-        <span class="btn-tile">
-          <svg viewBox="0 0 18 8.71875" fill="none" aria-hidden="true" focusable="false" style="height:0.544922rem"><path fill="currentColor" d="M17.7938 3.86167L17.7931 3.861L14.1192 0.204748C13.8439 -0.0691546 13.3987 -0.0681353 13.1248 0.207138C12.8508 0.482376 12.8519 0.92756 13.1271 1.2015L15.5938 3.65625H0.703125C0.314789 3.65625 0 3.97104 0 4.35937C0 4.74771 0.314789 5.0625 0.703125 5.0625H15.5938L13.1272 7.51725C12.8519 7.79118 12.8509 8.23637 13.1248 8.51161C13.3988 8.78692 13.844 8.78786 14.1192 8.514L17.7932 4.85775L17.7938 4.85708C18.0692 4.58223 18.0683 4.1356 17.7938 3.86167Z"/></svg>
-          <svg viewBox="0 0 18 8.71875" fill="none" aria-hidden="true" focusable="false" style="height:0.544922rem"><path fill="currentColor" d="M17.7938 3.86167L17.7931 3.861L14.1192 0.204748C13.8439 -0.0691546 13.3987 -0.0681353 13.1248 0.207138C12.8508 0.482376 12.8519 0.92756 13.1271 1.2015L15.5938 3.65625H0.703125C0.314789 3.65625 0 3.97104 0 4.35937C0 4.74771 0.314789 5.0625 0.703125 5.0625H15.5938L13.1272 7.51725C12.8519 7.79118 12.8509 8.23637 13.1248 8.51161C13.3988 8.78692 13.844 8.78786 14.1192 8.514L17.7932 4.85775L17.7938 4.85708C18.0692 4.58223 18.0683 4.1356 17.7938 3.86167Z"/></svg>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head is-center">
+    <p class="eyebrow">Products &amp; Services</p>
+    <h2 class="section-title">Everything your project is built on</h2>
+    <p class="section-body">P.J. Keating manufactures high-quality construction materials that are vital to the infrastructure throughout Massachusetts and Rhode Island — relied upon to perform to the highest standards and specifications.</p>
+  </div>
+    <div class="p-grid">
+      <article class="p-card reveal">
+      <a class="p-card-link" href="/products/crushed-stone-base-materials/">
+        <span class="p-card-media">
+          <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/quarry-location-billboard.jpg" alt="A P.J. Keating trap rock quarry, the working face cut back in benches." loading="lazy" decoding="async"
+               onerror="this.classList.add('is-missing')">
+        </span>
+        <span class="p-card-body">
+          <span class="p-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4-9 5 4 3-6 4 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <span class="p-card-title">Aggregates</span>
+          <span class="p-card-blurb">Robust crushed stone aggregates for strong and durable construction foundations.</span>
+          <span class="p-card-more">Learn more<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
       </a>
+    </article>
+      <article class="p-card reveal">
+      <a class="p-card-link" href="/products/asphalt/">
+        <span class="p-card-media">
+          <img src="https://www.pjkeating.com/hubfs/513A0934.jpg" alt="A paving crew laying warm mix asphalt behind a paver." loading="lazy" decoding="async"
+               onerror="this.classList.add('is-missing')">
+        </span>
+        <span class="p-card-body">
+          <span class="p-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L9 4h6l6 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v2m0 3v2m0 3v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="p-card-title">Asphalt</span>
+          <span class="p-card-blurb">Premium warm mix asphalt solutions that deliver resilient, enduring surfaces for all paving projects.</span>
+          <span class="p-card-more">Learn more<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
+    </article>
+      <article class="p-card reveal">
+      <a class="p-card-link" href="/products/recycle/">
+        <span class="p-card-media">
+          <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/our-sotry.jpg" alt="An asphalt plant with recycling silos against the sky." loading="lazy" decoding="async"
+               onerror="this.classList.add('is-missing')">
+        </span>
+        <span class="p-card-body">
+          <span class="p-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8L4 13h4m8-5l3 5h-4M9.5 20l2.5-4 2.5 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4l2.2 3.8M12 4L9.8 7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="p-card-title">Recycled Products</span>
+          <span class="p-card-blurb">A strong, eco-friendly base combining recycled asphalt pavement, recycled asphalt shingles and crushed concrete.</span>
+          <span class="p-card-more">Learn more<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
+    </article>
+      <article class="p-card reveal">
+      <a class="p-card-link" href="/products/construction-services/">
+        <span class="p-card-media">
+          <img src="https://www.pjkeating.com/hubfs/Tandem%20Milling%20Worcester%20Airport.gif" alt="Tandem milling machines resurfacing an airport apron." loading="lazy" decoding="async"
+               onerror="this.classList.add('is-missing')">
+        </span>
+        <span class="p-card-body">
+          <span class="p-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 17V9h5l3 3h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg></span>
+          <span class="p-card-title">Construction Services</span>
+          <span class="p-card-blurb">Specialized paving, milling and transportation services that create and maintain the roadways connecting people and businesses.</span>
+          <span class="p-card-more">Learn more<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
+    </article>
     </div>
-    <p class="hero-caption" data-reveal>A CRH Company —<br>safety, quality and integrity since 1923</p>
   </div>
 </section>
 
-<!-- ============================== ABOUT ============================== -->
-<section class="section" id="about">
-  <p class="about-eyebrow" data-reveal data-preset="fadeUpShort" data-spring="snappy">About P.J. Keating</p>
-
-  <h2 class="about-h2 split trim-body" data-split="about" data-stagger="22" data-out="28">
-    <span class="split-plain">P.J. Keating, a CRH Company, is the primary supplier of asphalt, aggregates, recycled products and construction services in Massachusetts and Central Rhode Island. Since 1923, our team has been dedicated to creating stronger communities.</span>
-  </h2>
-
-  <div class="about-divider" data-reveal data-preset="fade" data-spring="reveal" aria-hidden="true"></div>
-
-  <div class="hl hl-1 is-circle" data-reveal data-preset="fadeUp" data-spring="reveal">
-    <div class="hl-icon is-circle">
-      <svg viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><circle cx="36" cy="36" r="19.5" stroke="currentColor"/></svg>
+<section class="section is-dark">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <div class="section-head">
+    <p class="eyebrow">About P.J. Keating</p>
+    <h2 class="section-title">A century of building stronger communities</h2>
+    <p class="section-body">Since 1923, our team has been dedicated to creating stronger communities through an unwavering commitment to safety, quality and integrity. Today P.J. Keating is the primary supplier of asphalt, aggregates, recycled products and construction services in Massachusetts and Central Rhode Island.</p>
+  </div>
+      <ul class="feature-list">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Five locations across two states</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Four trap rock quarries and a full asphalt plant network</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recycle operations at every location</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Part of CRH, the leading building materials business</span></li>
+  </ul>
+      <a class="btn btn-primary" href="/about/our-story/">Read our story</a>
     </div>
-    <h3 class="hl-title">Quality products</h3>
-    <p class="hl-desc">Asphalt, aggregates and recycled materials manufactured to the highest standards and specifications.</p>
-  </div>
-
-  <div class="hl hl-2 is-triangle" data-reveal data-preset="fadeUp" data-spring="reveal" data-delay="90">
-    <div class="hl-icon is-triangle">
-      <svg viewBox="0 0 43 41" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" d="M18.4688 5.25586C19.8157 2.92123 23.1843 2.92123 24.5312 5.25586L40.1064 32.251C41.4524 34.5843 39.7679 37.5 37.0742 37.5H5.92578C3.23205 37.5 1.5476 34.5843 2.89355 32.251L18.4688 5.25586Z"/></svg>
+    <div class="split-media reveal">
+      <img src="https://www.pjkeating.com/hubfs/513A0192.jpg" alt="A P.J. Keating crew at work on a Massachusetts paving job."
+           loading="lazy" decoding="async" onerror="this.classList.add('is-missing')">
     </div>
-    <h3 class="hl-title">Construction services</h3>
-    <p class="hl-desc">Paving, milling and transportation, executed with precision and care.</p>
   </div>
+</section>
 
-  <div class="about-cta" data-reveal data-preset="fadeUpShort" data-spring="snappy">
-    <a class="btn" href="#contact">
-      <span class="btn-sheen"></span>
-      <span class="btn-label">Learn more about us</span>
-      <span class="btn-tile" data-arrow></span>
-    </a>
-  </div>
-
-  <div class="about-photo pm-host" data-reveal data-preset="fade" data-spring="reveal">
-    <div class="pm" data-parallax>
-      <div class="pm-layer">
-        <img src="https://www.pjkeating.com/hubfs/513A0192.jpg" width="6720" height="4480"
-             alt="A P.J. Keating crew at work on a Massachusetts paving job."
-             loading="lazy" decoding="async" crossorigin="anonymous" data-asset>
+<section class="stats-band">
+  <div class="wrap stats-inner">
+    <div class="stat">
+        <span class="stat-value" data-count="100" data-suffix="+">100+</span>
+        <span class="stat-label">Years in business</span>
       </div>
-    </div>
-    <figure class="quote-card">
-      <blockquote class="q">“The trusted name for over 100 years.”</blockquote>
-      <figcaption class="a">P.J. Keating, a CRH Company — serving MA &amp; RI since 1923</figcaption>
-      <svg class="quote-glyph" viewBox="0 0 18.656 14.272" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.656 1.856L15.328 6.624C16.1387 6.79467 16.8213 7.22134 17.376 7.904C17.952 8.56533 18.24 9.36533 18.24 10.304C18.24 11.4133 17.856 12.352 17.088 13.12C16.32 13.888 15.3493 14.272 14.176 14.272C13.024 14.272 12.064 13.888 11.296 13.12C10.528 12.352 10.144 11.4133 10.144 10.304C10.144 9.70667 10.2613 9.09867 10.496 8.48C10.7307 7.84 11.1893 7.008 11.872 5.984L15.904 0C15.904 0 16.8213 0.618668 18.656 1.856ZM8.512 1.856L5.184 6.624C5.99467 6.79467 6.67733 7.22134 7.232 7.904C7.808 8.56533 8.096 9.36533 8.096 10.304C8.096 11.4133 7.712 12.352 6.944 13.12C6.176 13.888 5.216 14.272 4.064 14.272C2.912 14.272 1.94133 13.888 1.152 13.12C0.384 12.352 0 11.4133 0 10.304C0 9.70667 0.117333 9.09867 0.352 8.48C0.608 7.84 1.07733 7.008 1.76 5.984L5.76 0C5.76 0 6.67733 0.618668 8.512 1.856Z"/></svg>
-    </figure>
-  </div>
-
-  <div class="turntable" id="turntable" data-reveal data-preset="fade" data-spring="reveal" data-delay="90"
-       role="img" aria-label="Tandem milling machines resurfacing the apron at Worcester Airport">
-    <img class="turntable-media" src="https://www.pjkeating.com/hubfs/Tandem%20Milling%20Worcester%20Airport.gif"
-         width="480" height="640" alt="Tandem milling machines resurfacing the apron at Worcester Airport."
-         loading="lazy" decoding="async" crossorigin="anonymous" data-asset>
-  </div>
-</section>
-
-<!-- ============================= NUMBERS ============================= -->
-<section class="section" id="numbers">
-  <p class="num-eyebrow" data-reveal data-preset="fadeUpShort" data-spring="snappy">By the numbers</p>
-
-  <h2 class="num-h2 split trim-body" data-split="numbers" data-stagger="35" data-out="28" data-center="1" data-nowrap="1">
-    <span class="split-plain">Built on safety, quality and integrity.</span>
-  </h2>
-
-  <p class="num-sub" data-reveal data-preset="fadeUpShort" data-spring="snappy" data-delay="120">Five plants across Massachusetts and Central Rhode Island, supplying the infrastructure our communities are built on</p>
-
-  <dl class="stats">
-    <div class="stat" data-reveal data-preset="fadeUp" data-spring="reveal" data-delay="0">
-      <dt class="trim-body" data-count="100">100</dt><dd>years of operation</dd>
-    </div>
-    <div class="stat" data-reveal data-preset="fadeUp" data-spring="reveal" data-delay="110">
-      <dt class="trim-body" data-count="5">5</dt><dd>plants across MA &amp; RI</dd>
-    </div>
-    <div class="stat" data-reveal data-preset="fadeUp" data-spring="reveal" data-delay="220">
-      <dt class="trim-body" data-count="1923">1923</dt><dd>the year we started</dd>
-    </div>
-  </dl>
-</section>
-
-<!-- ============================ LOCATION ============================= -->
-<section class="section" id="location">
-  <div class="pm loc-media" data-parallax>
-    <div class="pm-layer">
-      <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/quarry-location-billboard.jpg" width="1920" height="1080"
-           alt="A P.J. Keating quarry, the working face cut back in benches."
-           loading="lazy" decoding="async" crossorigin="anonymous" data-asset>
-      <div class="pm-scrim" aria-hidden="true"></div>
-      <canvas class="reveal-canvas" id="reveal-canvas" role="img"
-              aria-label="Move the cursor to uncover the plant"></canvas>
-    </div>
-  </div>
-
-  <p class="loc-eyebrow" data-reveal data-preset="fadeUpShort" data-spring="snappy">Location</p>
-
-  <h2 class="loc-h2 split trim-body" data-split="location" data-stagger="18" data-out="28" data-center="1">
-    <span class="split-plain">Find a P.J. Keating location closest to you. Five plants — Cranston, Acushnet, Rochester, Lunenburg and Dracut — supplying asphalt, aggregates and recycled products across two states.</span>
-  </h2>
-
-  <div class="loc-cta" data-reveal data-preset="fadeUpShort" data-spring="snappy">
-    <a class="btn" href="#contact">
-      <span class="btn-sheen"></span>
-      <span class="btn-label">See all locations</span>
-      <span class="btn-tile" data-arrow></span>
-    </a>
-  </div>
-</section>
-
-<!-- ============================ AUDIENCE ============================= -->
-<section class="section" id="audience">
-  <div class="mark-host" id="mark-host" role="img"
-       aria-label="The P.J. Keating mark, rendered in three dimensions and turning with the page"></div>
-
-  <h2 class="aud-eyebrow" data-reveal data-preset="fadeUpShort" data-spring="snappy">Products &amp; Services</h2>
-
-  <p class="aud-intro" data-reveal data-preset="fadeUpShort" data-spring="snappy" data-delay="100">P.J. Keating manufactures high-quality construction materials that are vital to the infrastructure throughout Massachusetts and Rhode Island — relied upon to perform to the highest standards and specifications.</p>
-
-  <div class="aud-grid">
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="0">
-      <div class="card-head"><p class="card-index">01</p><h3 class="card-title trim-body">Aggregates</h3></div>
-      <p class="card-desc">Robust crushed stone aggregates for strong and durable construction foundations.</p>
-    </div></article>
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="110">
-      <div class="card-head"><p class="card-index">02</p><h3 class="card-title trim-body">Asphalt</h3></div>
-      <p class="card-desc">Premium warm mix asphalt solutions that deliver resilient, enduring surfaces for all paving projects.</p>
-    </div></article>
-    <div class="cell-empty" aria-hidden="true"></div>
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="220">
-      <div class="card-head"><p class="card-index">03</p><h3 class="card-title trim-body">Recycled Products</h3></div>
-      <p class="card-desc">Sustainable, high-quality recycled materials for eco-friendly and efficient construction.</p>
-    </div></article>
-    <div class="cell-empty" aria-hidden="true"></div>
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="330">
-      <div class="card-head"><p class="card-index">04</p><h3 class="card-title trim-body">Construction Services</h3></div>
-      <p class="card-desc">Specialized paving, milling and transportation services that create and maintain the roadways connecting people and businesses.</p>
-    </div></article>
-    <div class="cell-empty" aria-hidden="true"></div>
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="440">
-      <div class="card-head"><p class="card-index">05</p><h3 class="card-title trim-body">Careers</h3></div>
-      <p class="card-desc">For over a century we have invested in our people — recruiting for rewarding careers, not just jobs.</p>
-    </div></article>
-    <article class="card"><div class="card-body" data-reveal data-preset="fadeUpBlur" data-spring="soft" data-delay="550">
-      <div class="card-head"><p class="card-index">06</p><h3 class="card-title trim-body">Community &amp; Engagement</h3></div>
-      <p class="card-desc">Long-term relationships that have a lasting, positive impact on the communities where we work and live.</p>
-    </div></article>
-  </div>
-</section>
-
-<!-- ============================= CONTACT ============================= -->
-<section class="section" id="contact">
-  <div class="pm" data-parallax>
-    <div class="pm-layer">
-      <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/our-sotry.jpg" width="1920" height="1080"
-           alt="A P.J. Keating asphalt plant at work, silos against the sky."
-           loading="lazy" decoding="async" crossorigin="anonymous" data-asset>
-    </div>
-  </div>
-
-  <p class="ct-eyebrow" data-reveal data-preset="fadeUpShort" data-spring="snappy">Contact</p>
-
-  <h2 class="ct-h2 split trim-flat" data-split="contact" data-stagger="45" data-out="40" data-center="1">
-    <span class="split-plain"><span class="dim">Looking to get in touch? </span>Let us help you</span>
-  </h2>
-
-  <div class="ct-panel" data-reveal data-preset="fadeUp" data-spring="reveal">
-    <p class="ct-body trim-body">If you’re ready to start a new project, or have questions about our products, services and career opportunities, let us help you. Sales: 978-582-5200.</p>
-    <form class="ct-form" id="contact-form" action="/api/contact" method="post">
-      <div class="ct-fields">
-        <div class="field">
-          <label class="sr-only" for="f-name">Name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
-        </div>
-        <div class="field">
-          <label class="sr-only" for="f-phone">Phone</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" required>
-        </div>
-        <div class="field">
-          <label class="sr-only" for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
-        </div>
+    <div class="stat">
+        <span class="stat-value" data-count="5" data-suffix="">5</span>
+        <span class="stat-label">Locations across MA &amp; RI</span>
       </div>
-      <button class="btn" type="submit">
-        <span class="btn-sheen"></span>
-        <span class="btn-label">Request a quote</span>
-        <span class="btn-tile" data-arrow></span>
-      </button>
-    </form>
+    <div class="stat">
+        <span class="stat-value" data-count="4" data-suffix="">4</span>
+        <span class="stat-label">Trap rock quarries</span>
+      </div>
+    <div class="stat">
+        <span class="stat-value" data-count="2" data-suffix="">2</span>
+        <span class="stat-label">Full milling crews</span>
+      </div>
   </div>
 </section>
 
+<section class="section">
+  <div class="wrap">
+    <div class="section-head is-center">
+    <p class="eyebrow">Locations</p>
+    <h2 class="section-title">Find the location closest to your job</h2>
+    <p class="section-body">Five plants — Lunenburg, Dracut, Acushnet and Rochester, Massachusetts, and Cranston, Rhode Island — supplying asphalt, aggregates and recycled products across two states.</p>
+  </div>
+    <div class="loc-grid">
+      <article class="loc-card reveal">
+      <div class="loc-head">
+        <h3 class="loc-name">Lunenburg, MA</h3>
+        <span class="pill">Headquarters</span>
+      </div>
+      <p class="loc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>998 Reservoir Road<br>Lunenburg, MA 01462</span></p>
+      <p class="loc-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><a href="tel:+19785825200">978-582-5200</a></p>
+      <ul class="loc-facilities">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Corporate headquarters</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trap rock quarry</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Asphalt plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recycling</li>
+      </ul>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=P.J.%20Keating%20998%20Reservoir%20Road%2C%20Lunenburg%2C%20MA%2001462" target="_blank" rel="noopener">Get directions
+        <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+      <article class="loc-card reveal">
+      <div class="loc-head">
+        <h3 class="loc-name">Dracut, MA</h3>
+        
+      </div>
+      <p class="loc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>2140 Bridge Street<br>Dracut, MA 01826</span></p>
+      <p class="loc-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><a href="tel:+19785825200">978-582-5200</a></p>
+      <ul class="loc-facilities">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trap rock quarry</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Asphalt plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recycling</li>
+      </ul>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=P.J.%20Keating%202140%20Bridge%20Street%2C%20Dracut%2C%20MA%2001826" target="_blank" rel="noopener">Get directions
+        <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+      <article class="loc-card reveal">
+      <div class="loc-head">
+        <h3 class="loc-name">Acushnet, MA</h3>
+        
+      </div>
+      <p class="loc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>72 South Main Street<br>Acushnet, MA 02743</span></p>
+      <p class="loc-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><a href="tel:+19785825200">978-582-5200</a></p>
+      <ul class="loc-facilities">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trap rock quarry</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Asphalt plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recycling</li>
+      </ul>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=P.J.%20Keating%2072%20South%20Main%20Street%2C%20Acushnet%2C%20MA%2002743" target="_blank" rel="noopener">Get directions
+        <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+      <article class="loc-card reveal">
+      <div class="loc-head">
+        <h3 class="loc-name">Rochester, MA</h3>
+        
+      </div>
+      <p class="loc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Rochester, MA</span></p>
+      <p class="loc-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><a href="tel:+19785825200">978-582-5200</a></p>
+      <ul class="loc-facilities">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Asphalt plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recycling</li>
+      </ul>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=P.J.%20Keating%20Rochester%2C%20MA%20" target="_blank" rel="noopener">Get directions
+        <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+      <article class="loc-card reveal">
+      <div class="loc-head">
+        <h3 class="loc-name">Cranston, RI</h3>
+        
+      </div>
+      <p class="loc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>875 Phenix Avenue<br>Cranston, RI 02921</span></p>
+      <p class="loc-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><a href="tel:+19785825200">978-582-5200</a></p>
+      <ul class="loc-facilities">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trap rock quarry</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Asphalt plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recycling</li>
+      </ul>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=P.J.%20Keating%20875%20Phenix%20Avenue%2C%20Cranston%2C%20RI%2002921" target="_blank" rel="noopener">Get directions
+        <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="section is-tint">
+  <div class="wrap split is-reverse">
+    <div class="split-media reveal">
+      <img src="https://www.pjkeating.com/hubfs/assets/images/billboard/our-sotry.jpg" alt="A P.J. Keating asphalt plant, silos against the sky."
+           loading="lazy" decoding="async" onerror="this.classList.add('is-missing')">
+    </div>
+    <div class="split-copy reveal">
+      <div class="section-head">
+    <p class="eyebrow">Careers</p>
+    <h2 class="section-title">Rewarding careers, not just jobs</h2>
+    <p class="section-body">For over a century we have invested in our people. From seasonal crew roles to plant operations, quality control and engineering, a career at P.J. Keating comes with training, mentoring and a genuine path forward.</p>
+  </div>
+      <a class="btn btn-primary" href="/careers/">See career opportunities</a>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="cta-title">Ready to start your next project?</h2>
+      <p class="cta-body">Talk to our sales team about materials, scheduling and delivery across Massachusetts and Rhode Island.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-white" href="/contact-us/">Request a Quote</a>
+      <a class="btn btn-ghost" href="tel:+19785825200">Call 978-582-5200</a>
+    </div>
+  </div>
+</section>
 </main>
-
-<div class="asset-errors" id="asset-errors" role="alert" aria-live="polite"></div>
-
-<!-- Writes window.SITE into the page. A classic script, so it runs before the
-     module below — the word-split engine and the counters read the finished
-     text, not the markup's fallback copy.
-
-     The markup keeps its own copy of every string so the page still reads with
-     JavaScript off. SITE wins at runtime: edit up top, not down there. -->
-<script>
-(function applySite(){
-  var S = window.SITE;
-  if (!S) return;
-  var $  = function(q, r){ return (r || document).querySelector(q); };
-  var $$ = function(q, r){ return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
-
-  function text(q, v){ var e = $(q); if (e && v != null) e.textContent = v; }
-  function media(q, src, alt){
-    var e = $(q); if (!e) return;
-    if (src) e.setAttribute("src", src);
-    if (alt != null) e.setAttribute("alt", alt);
-  }
-  /* a dimmed first clause followed by a bright one, as one text run */
-  function clause(q, o){
-    var e = $(q); if (!e || !o) return;
-    e.textContent = "";
-    var d = document.createElement("span");
-    d.className = "dim"; d.textContent = o.dim;
-    e.appendChild(d);
-    e.appendChild(document.createTextNode(o.rest));
-  }
-  function lines(q, arr){
-    var e = $(q); if (!e || !arr) return;
-    e.textContent = "";
-    arr.forEach(function(l, i){
-      if (i) e.appendChild(document.createElement("br"));
-      e.appendChild(document.createTextNode(l));
-    });
-  }
-
-  if (S.brand) {
-    var root = document.documentElement.style;
-    if (S.brand.red)     root.setProperty("--pjk-red", S.brand.red);
-    if (S.brand.redDeep) root.setProperty("--pjk-red-deep", S.brand.redDeep);
-    if (S.brand.ink)     root.setProperty("--pjk-ink", S.brand.ink);
-    if (S.brand.grey)    root.setProperty("--pjk-grey", S.brand.grey);
-  }
-
-  if (S.nav) {
-    var bar = $$(".nav-links a"), panel = $$(".nav-panel a");
-    (S.nav.links || []).forEach(function(l, i){
-      [bar[i], panel[i]].forEach(function(a){
-        if (!a) return;
-        a.textContent = l.label;
-        a.setAttribute("href", l.href);
-      });
-    });
-    var last = panel[(S.nav.links || []).length];
-    if (last) { last.textContent = S.nav.cta; last.setAttribute("href", S.nav.ctaHref); }
-    text(".nav-cta span:last-child", S.nav.cta);
-    var pill = $(".nav-cta"); if (pill && S.nav.ctaHref) pill.setAttribute("href", S.nav.ctaHref);
-  }
-
-  var I = S.images || {};
-  media(".nav-logo img", I.logo, null);
-  media(".hero-media img", I.hero, I.heroAlt);
-  media(".about-photo img", I.about, I.aboutAlt);
-  media(".turntable-media", I.turntable, I.turntableAlt);
-  media("#location .pm img", I.location, I.locationAlt);
-  media("#contact .pm img", I.contact, I.contactAlt);
-  if (I.turntableAlt) {
-    var tt = $("#turntable"); if (tt) tt.setAttribute("aria-label", I.turntableAlt);
-  }
-
-  if (S.hero) {
-    clause(".hero-h1 .split-plain", S.hero.headline);
-    text(".hero-sub", S.hero.sub);
-    text(".hero-cta .btn-label", S.hero.cta);
-    lines(".hero-caption", S.hero.caption);
-  }
-
-  if (S.about) {
-    text(".about-eyebrow", S.about.eyebrow);
-    text(".about-h2 .split-plain", S.about.body);
-    $$(".hl").forEach(function(el, i){
-      var h = (S.about.highlights || [])[i]; if (!h) return;
-      var t = $(".hl-title", el), d = $(".hl-desc", el);
-      if (t) t.textContent = h.title;
-      if (d) d.textContent = h.desc;
-    });
-    text(".about-cta .btn-label", S.about.cta);
-    text(".quote-card .q", S.about.quote);
-    text(".quote-card .a", S.about.quoteBy);
-  }
-
-  if (S.numbers) {
-    text(".num-eyebrow", S.numbers.eyebrow);
-    text(".num-h2 .split-plain", S.numbers.heading);
-    text(".num-sub", S.numbers.sub);
-    $$(".stat").forEach(function(el, i){
-      var st = (S.numbers.stats || [])[i]; if (!st) return;
-      var dt = $("dt", el), dd = $("dd", el);
-      if (dt) { dt.setAttribute("data-count", st.value); dt.textContent = st.value; }
-      if (dd) dd.textContent = st.label;
-    });
-  }
-
-  if (S.location) {
-    text(".loc-eyebrow", S.location.eyebrow);
-    text(".loc-h2 .split-plain", S.location.body);
-    text(".loc-cta .btn-label", S.location.cta);
-  }
-
-  if (S.products) {
-    text(".aud-eyebrow", S.products.eyebrow);
-    text(".aud-intro", S.products.intro);
-    $$(".aud-grid .card").forEach(function(el, i){
-      var c = (S.products.cards || [])[i]; if (!c) return;
-      var ix = $(".card-index", el), ti = $(".card-title", el), de = $(".card-desc", el);
-      if (ix) ix.textContent = c.index;
-      if (ti) ti.textContent = c.title;
-      if (de) de.textContent = c.desc;
-    });
-  }
-
-  if (S.contact) {
-    text(".ct-eyebrow", S.contact.eyebrow);
-    clause(".ct-h2 .split-plain", S.contact.headline);
-    text(".ct-body", S.contact.body);
-    text(".ct-form .btn-label", S.contact.submit);
-  }
-})();
-</script>
-
-<script type="module">
-/* ===========================================================================
-   0. CONSTANTS & UTILITIES
-   =========================================================================== */
-const ASSETS = "https://storage.getlayers.ai/assets/aerra-1ac2dea4cb/";      /* typefaces only */
-const PJK = "https://www.pjkeating.com/hubfs/";                                /* brand assets */
-const SITE = window.SITE || {};                                               /* the block at the top */
-const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const LG = window.matchMedia("(min-width: 1280px)");
-
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const lerp = (a, b, t) => a + (b - a) * t;
-const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-
-/* device tiers — mobile <768 or coarse pointer · tablet <1024 · desktop */
-const COARSE = window.matchMedia("(pointer: coarse)").matches;
-const TIER = (window.innerWidth < 768 || COARSE) ? "mobile"
-           : window.innerWidth < 1024 ? "tablet" : "desktop";
-const FRAME_BUDGET = TIER === "mobile" ? 1000 / 30 - 1
-                   : TIER === "tablet" ? 1000 / 45 - 1 : 0;
-
-/* --- visible asset failures ---------------------------------------------- */
-const errorBox = document.getElementById("asset-errors");
-const reported = new Set();
-function assetError(url, hint) {
-  if (!url || reported.has(url)) return;
-  reported.add(url);
-  const p = document.createElement("p");
-  p.innerHTML = "Asset failed to load: <code></code> — " + hint;
-  p.querySelector("code").textContent = url;
-  errorBox.appendChild(p);
-}
-document.querySelectorAll("[data-asset]").forEach(el => {
-  el.addEventListener("error", () => assetError(
-    el.currentSrc || el.src,
-    "check the bucket URL, its CORS headers, and that the file exists."
-  ), { once: true });
-});
-
-/* --- fill the empty arrow tiles ------------------------------------------ */
-const ARROW = '<svg viewBox="0 0 18 8.71875" fill="none" aria-hidden="true" focusable="false" style="height:0.544922rem"><path fill="currentColor" d="M17.7938 3.86167L17.7931 3.861L14.1192 0.204748C13.8439 -0.0691546 13.3987 -0.0681353 13.1248 0.207138C12.8508 0.482376 12.8519 0.92756 13.1271 1.2015L15.5938 3.65625H0.703125C0.314789 3.65625 0 3.97104 0 4.35937C0 4.74771 0.314789 5.0625 0.703125 5.0625H15.5938L13.1272 7.51725C12.8519 7.79118 12.8509 8.23637 13.1248 8.51161C13.3988 8.78692 13.844 8.78786 14.1192 8.514L17.7932 4.85775L17.7938 4.85708C18.0692 4.58223 18.0683 4.1356 17.7938 3.86167Z"/></svg>';
-document.querySelectorAll("[data-arrow]").forEach(t => { t.innerHTML = ARROW + ARROW; });
-
-/* ===========================================================================
-   1. THE SHARED rAF TICKER
-   One loop. Subscribers carry their own minimum frame gap, read live every
-   frame. The loop starts on the first subscriber and cancels on the last.
-   An idle page costs zero rAF.
-   =========================================================================== */
-const ticker = (() => {
-  const subs = new Set();
-  let raf = 0;
-  function frame(now) {
-    raf = 0;
-    for (const s of subs) {
-      const gap = s.gap ? s.gap() : 0;
-      if (s.last !== 0 && now - s.last <= gap) continue;
-      const delta = s.last === 0 ? 0 : now - s.last;
-      s.last = now;
-      try { s.cb(now, delta); }
-      catch (err) { console.error("[ticker] subscriber threw:", err); }
-    }
-    if (subs.size) raf = requestAnimationFrame(frame);
-  }
-  return {
-    add(cb, gap) {
-      const s = { cb, gap, last: 0 };
-      subs.add(s);
-      if (!raf) raf = requestAnimationFrame(frame);
-      return () => {
-        subs.delete(s);
-        if (!subs.size && raf) { cancelAnimationFrame(raf); raf = 0; }
-      };
-    }
-  };
-})();
-
-/* ===========================================================================
-   2. THE SPRING ENGINE
-   Semi-implicit Euler, fixed 1/120 s substeps, frame delta clamped to 64 ms.
-   Settled when |v| < 0.001 and |x - target| < 0.0001 — then snap to target.
-   =========================================================================== */
-const SPRINGS = {
-  reveal:          { tension: 120, friction: 26, mass: 1 },
-  snappy:          { tension: 170, friction: 24, mass: 1 },
-  soft:            { tension: 72,  friction: 30, mass: 1.1 },
-  counter:         { tension: 60,  friction: 34, mass: 1.1 },
-  "curtain-count": { tension: 90,  friction: 26, mass: 1 },
-  "curtain-open":  { tension: 70,  friction: 26, mass: 1.1 },
-  drag:            { tension: 210, friction: 30, mass: 0.8 }
-};
-
-class Spring {
-  constructor(cfg, value = 0) {
-    this.k = cfg.tension; this.c = cfg.friction; this.m = cfg.mass;
-    this.value = value; this.velocity = 0; this.target = value; this.settled = true;
-  }
-  set(target) {
-    if (target !== this.target) { this.target = target; this.settled = false; }
-    if (REDUCED) { this.value = target; this.velocity = 0; this.settled = true; }
-  }
-  step(deltaMs) {
-    if (this.settled) return this.value;
-    if (REDUCED) { this.value = this.target; this.velocity = 0; this.settled = true; return this.value; }
-    let dt = Math.min(deltaMs, 64) / 1000;
-    const H = 1 / 120;
-    while (dt > 0) {
-      const h = Math.min(H, dt); dt -= h;
-      const force = -this.k * (this.value - this.target) - this.c * this.velocity;
-      this.velocity += (force / this.m) * h;
-      this.value += this.velocity * h;
-    }
-    if (Math.abs(this.velocity) < 0.001 && Math.abs(this.value - this.target) < 0.0001) {
-      this.value = this.target; this.velocity = 0; this.settled = true;
-    }
-    return this.value;
-  }
-}
-
-/* ===========================================================================
-   3. REVEAL PRESETS + INTERPOLATION
-   y values are pixels unless written with a unit. fadeUpBlur interpolates the
-   number inside the blur() string; both ends are written the same way.
-   =========================================================================== */
-const PRESETS = {
-  fade:        { from: { opacity: 0 },                                  to: { opacity: 1 } },
-  fadeUp:      { from: { opacity: 0, y: 32 },                           to: { opacity: 1, y: 0 } },
-  fadeUpShort: { from: { opacity: 0, y: 16 },                           to: { opacity: 1, y: 0 } },
-  fadeUpBlur:  { from: { opacity: 0, y: 36, filter: "blur(0.75rem)" },  to: { opacity: 1, y: 0, filter: "blur(0rem)" } }
-};
-
-const UNIT_RE = /^(-?[\d.]+)([a-z%]*)$/i;
-function splitUnit(v) {
-  if (typeof v === "number") return { n: v, u: "px" };
-  const m = UNIT_RE.exec(String(v).trim());
-  return m ? { n: parseFloat(m[1]), u: m[2] || "px" } : { n: 0, u: "px" };
-}
-function blurParts(v) {
-  const m = /blur\(\s*(-?[\d.]+)([a-z%]*)\s*\)/i.exec(String(v));
-  return m ? { n: parseFloat(m[1]), u: m[2] || "px" } : { n: 0, u: "px" };
-}
-
-function applyProps(el, from, to, p, done) {
-  const s = el.style;
-  if ("opacity" in from) s.opacity = String(lerp(from.opacity, to.opacity, p));
-  if ("y" in from) {
-    const a = splitUnit(from.y), b = splitUnit(to.y);
-    const unit = a.u === "px" && b.u !== "px" ? b.u : a.u;
-    const v = lerp(a.n, b.n, p);
-    s.transform = v === 0 ? "" : "translateY(" + v.toFixed(4) + unit + ")";
-  }
-  if ("filter" in from) {
-    if (done) {
-      /* Springs settle asymptotically; a residual blur(0.02px) would linger for
-         ever and, on the wrong element, kill a backdrop-filter behind it. */
-      s.filter = "";
-    } else {
-      const a = blurParts(from.filter), b = blurParts(to.filter);
-      s.filter = "blur(" + lerp(a.n, b.n, p).toFixed(4) + (a.u || b.u) + ")";
-    }
-  }
-}
-
-/* Run one from → to on a spring, after `delay` ms. Returns an unsubscribe. */
-function animate(el, from, to, springName, delay) {
-  const cfg = SPRINGS[springName] || SPRINGS.reveal;
-  applyProps(el, from, to, 0, false);
-  if (REDUCED) { applyProps(el, from, to, 1, true); return () => {}; }
-  let stop = null, cancelled = false;
-  const begin = () => {
-    if (cancelled) return;
-    const spring = new Spring(cfg, 0);
-    spring.set(1);
-    stop = ticker.add((now, delta) => {
-      const p = spring.step(delta);
-      applyProps(el, from, to, p, spring.settled);
-      if (spring.settled && stop) { stop(); stop = null; }
-    }, () => 0);
-  };
-  const t = delay > 0 ? setTimeout(begin, delay) : (begin(), 0);
-  return () => { cancelled = true; clearTimeout(t); if (stop) stop(); };
-}
-
-/* in view, once — default IntersectionObserver options, never plays backwards */
-function onceInView(el, run) {
-  if (REDUCED) { run(); return; }
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) { io.disconnect(); run(); return; }
-    }
-  });
-  io.observe(el);
-}
-
-/* ===========================================================================
-   4. SCROLL PROGRESS — a pure function of getBoundingClientRect()
-   "<element edge> <viewport edge>"; progress is that pair mapped and clamped.
-   =========================================================================== */
-function edgeOffset(rect, spec) {
-  const [e, v] = spec.split(/\s+/);
-  const ey = e === "top" ? rect.top : e === "bottom" ? rect.bottom : rect.top + rect.height / 2;
-  const vy = v === "top" ? 0 : v === "bottom" ? window.innerHeight : window.innerHeight / 2;
-  return ey - vy;
-}
-function progressOf(el, start, end) {
-  const r = el.getBoundingClientRect();
-  const a = edgeOffset(r, start), b = edgeOffset(r, end);
-  if (a === b) return 0;
-  return clamp(a / (a - b), 0, 1);
-}
-
-/* One master scrub runner, alive only while the page is actually moving. */
-const scrubs = [];
-function addScrub(el, start, end, apply) {
-  const entry = { el, start, end, apply };
-  scrubs.push(entry);
-  apply(progressOf(el, start, end));
-  return entry;
-}
-function runScrubs() {
-  for (const s of scrubs) {
-    try { s.apply(progressOf(s.el, s.start, s.end)); }
-    catch (err) { console.error("[scrub]", err); }
-  }
-}
-let scrubStop = null, scrubUntil = 0;
-function wakeScrubs(holdMs = 500) {
-  scrubUntil = performance.now() + holdMs;
-  if (scrubStop) return;
-  scrubStop = ticker.add(now => {
-    runScrubs();
-    if (now > scrubUntil) { scrubStop(); scrubStop = null; }
-  }, () => 0);
-}
-window.addEventListener("scroll", () => wakeScrubs(), { passive: true });
-window.addEventListener("resize", () => wakeScrubs(300));
-
-/* ===========================================================================
-   5. SMOOTH SCROLL — wheel interception over native window scroll, so
-   position:fixed keeps behaving and rects stay the source of truth.
-   =========================================================================== */
-const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-let smoothTarget = window.scrollY, smoothStop = null, lastWritten = -1;
-
-function stopSmooth() {
-  if (smoothStop) { smoothStop(); smoothStop = null; }
-  lastWritten = -1;
-}
-function startSmooth() {
-  if (smoothStop) return;
-  smoothStop = ticker.add((now, delta) => {
-    const d = delta > 0 ? delta : 16;
-    const cur = window.scrollY;
-    const k = 1 - Math.exp(-d / 110);
-    let next = cur + (smoothTarget - cur) * k;
-    if (Math.abs(smoothTarget - next) < 0.5) next = smoothTarget;
-    lastWritten = next;
-    window.scrollTo(0, next);
-    if (next === smoothTarget) stopSmooth();
-  }, () => 0);
-}
-/* Any scroll this loop did not write itself — a scrollbar drag, a keyboard
-   page-down, a programmatic jump — takes the target over instead of being
-   fought back to a stale one. */
-window.addEventListener("scroll", () => {
-  if (smoothStop && lastWritten >= 0 && Math.abs(window.scrollY - lastWritten) <= 2) return;
-  smoothTarget = window.scrollY;
-  stopSmooth();
-}, { passive: true });
-window.addEventListener("wheel", e => {
-  if (REDUCED || e.ctrlKey) return;
-  if (document.documentElement.classList.contains("is-locked")) { e.preventDefault(); return; }
-  e.preventDefault();
-  const mult = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-  smoothTarget = clamp(smoothTarget + e.deltaY * mult, 0, maxScroll());
-  startSmooth();
-}, { passive: false });
-
-document.addEventListener("click", e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  const id = a.getAttribute("href").slice(1);
-  if (!id) return;
-  const el = document.getElementById(id);
-  if (!el) return;
-  e.preventDefault();
-  const top = clamp(window.scrollY + el.getBoundingClientRect().top, 0, maxScroll());
-  if (REDUCED) { stopSmooth(); window.scrollTo(0, top); smoothTarget = top; }
-  else { smoothTarget = top; startSmooth(); }
-  history.replaceState(null, "", "#" + id);
-  el.setAttribute("tabindex", "-1");
-  el.focus({ preventScroll: true });
-});
-
-/* ===========================================================================
-   6. THE WORD-SPLIT REVEAL
-   Words in a wrapping flex row, column-gap 0.2245em (Google Sans Flex's own
-   measured space advance). Only used from lg up — below that the same words
-   render as ordinary wrapping text.
-   =========================================================================== */
-const WORD_GAP_CLASS = "split-words";
-const splitEls = Array.from(document.querySelectorAll(".split"));
-const splitBuilt = new Map();
-
-function buildSplit(h) {
-  if (splitBuilt.has(h)) return splitBuilt.get(h);
-  const plain = h.querySelector(".split-plain");
-  const box = document.createElement("span");
-  box.className = WORD_GAP_CLASS;
-  box.setAttribute("aria-hidden", "true");
-  if (h.dataset.center) box.classList.add("is-center");
-  if (h.dataset.nowrap) box.classList.add("is-nowrap");
-
-  const words = [];
-  for (const node of Array.from(plain.childNodes)) {
-    const dim = node.nodeType === 1 && node.classList && node.classList.contains("dim");
-    (node.textContent || "").split(/\s+/).filter(Boolean).forEach(w => {
-      const s = document.createElement("span");
-      s.className = "word" + (dim ? " dim" : "");
-      s.textContent = w;
-      box.appendChild(s);
-      words.push(s);
-    });
-  }
-  plain.classList.add("sr-only");
-  h.appendChild(box);
-  const rec = { box, words, cancels: [] };
-  splitBuilt.set(h, rec);
-  return rec;
-}
-
-function destroySplit(h) {
-  const rec = splitBuilt.get(h);
-  if (!rec) return;
-  rec.cancels.forEach(c => c());
-  rec.box.remove();
-  h.querySelector(".split-plain").classList.remove("sr-only");
-  splitBuilt.delete(h);
-}
-
-function playSplit(h, baseDelay) {
-  const rec = splitBuilt.get(h);
-  if (!rec) return;
-  const stagger = parseFloat(h.dataset.stagger || "40");
-  const out = parseFloat(h.dataset.out || "28");
-  rec.words.forEach((w, i) => {
-    rec.cancels.push(animate(
-      w, { opacity: 0, y: out }, { opacity: 1, y: 0 }, "reveal", baseDelay + i * stagger
-    ));
-  });
-}
-
-/* ===========================================================================
-   7. ENTRANCE CHOREOGRAPHY — offsets measured from page load
-   =========================================================================== */
-const PRELOADER_MINIMUM_MS = 1500;
-const PRELOADER_HOLD_MS = 160;
-const PRELOADER_EXIT_MS = 1200;
-const PRELOADER_REVEAL_AT = PRELOADER_MINIMUM_MS + PRELOADER_HOLD_MS; /* 1660 */
-const at = t => Math.max(0, t - performance.now());
-
-const navEl = document.getElementById("nav");
-const heroSub = document.querySelector(".hero-sub");
-const heroCta = document.querySelector(".hero-cta");
-const heroCap = document.querySelector(".hero-caption");
-const heroH1 = document.querySelector(".hero-h1");
-[navEl, heroSub, heroCta, heroCap].forEach(el => { el.dataset.entrance = "1"; });
-
-/* every other [data-reveal]: in view, once */
-document.querySelectorAll("[data-reveal]").forEach(el => {
-  if (el.dataset.entrance) return;
-  const preset = PRESETS[el.dataset.preset || "fadeUp"] || PRESETS.fadeUp;
-  const spring = el.dataset.spring || "reveal";
-  const delay = parseFloat(el.dataset.delay || "0");
-  applyProps(el, preset.from, preset.to, 0, false);
-  onceInView(el, () => animate(el, preset.from, preset.to, spring, delay));
-});
-
-animate(navEl,   { opacity: 0, y: -16 }, { opacity: 1, y: 0 }, "reveal", at(PRELOADER_REVEAL_AT + 200));
-animate(heroSub, { opacity: 0 },         { opacity: 1 },        "reveal", at(2080));
-animate(heroCta, { opacity: 0, y: 16 },  { opacity: 1, y: 0 },  "reveal", at(2200));
-animate(heroCap, { opacity: 0 },         { opacity: 1 },        "reveal", at(2320));
-
-/* headings: hero on the entrance clock, the rest in view once */
-function syncSplits() {
-  if (LG.matches) {
-    splitEls.forEach(h => {
-      if (splitBuilt.has(h)) return;
-      buildSplit(h);
-      const rec = splitBuilt.get(h);
-      rec.words.forEach(w => applyProps(w, { opacity: 0, y: parseFloat(h.dataset.out || "28") }, { opacity: 1, y: 0 }, 0, false));
-      if (h === heroH1) playSplit(h, at(1920));
-      else onceInView(h, () => playSplit(h, 0));
-    });
-  } else {
-    splitEls.forEach(destroySplit);
-  }
-}
-syncSplits();
-LG.addEventListener("change", syncSplits);
-
-/* ===========================================================================
-   8. THE SPLIT WORDMARK — alternating letters climb at different rates
-   =========================================================================== */
-const WORDMARK = (SITE.hero && SITE.hero.wordmark) || "keating";
-const wordmarkEl = document.getElementById("wordmark");
-const heroSection = document.getElementById("hero");
-const wmWord = document.createElement("span");
-wmWord.className = "wm-word trim-flat";
-const wmEntrances = [];
-for (let i = 0; i < WORDMARK.length; i++) {
-  const entrance = document.createElement("span");
-  entrance.className = "wm-entrance";
-  const scrub = document.createElement("span");
-  scrub.className = "wm-scrub";
-  const ink = document.createElement("span");
-  ink.className = "wm-ink";
-  ink.textContent = WORDMARK[i];
-  scrub.appendChild(ink);
-  entrance.appendChild(scrub);
-  wmWord.appendChild(entrance);
-  wmEntrances.push(entrance);
-
-  /* odd letters travel 14rem, even letters 5rem */
-  const travel = (i % 2 === 1) ? 14 : 5;
-  addScrub(heroSection, "top top", "bottom top", p => {
-    scrub.style.transform = "translateY(" + (-travel * p).toFixed(4) + "rem)";
-  });
-}
-wordmarkEl.appendChild(wmWord);
-
-/* Nothing of the wordmark is shown until the webfont is in place: the
-   metric-adjusted fallback sets `aerra` ~280px wider at this size. */
-const wmFrom = { opacity: 0, y: "0.22em", filter: "blur(0.03em)" };
-const wmTo   = { opacity: 1, y: "0em",    filter: "blur(0em)" };
-wmEntrances.forEach(e => applyProps(e, wmFrom, wmTo, 0, false));
-/* --text-wordmark is tuned for a five-letter word. Rather than make that a
-   number anyone editing the block has to re-tune, measure the real word once
-   the face has loaded and rewrite the token — in rem, so the adaptive grid
-   still scales it and no resize handler is needed. */
-function fitWordmark() {
-  if (!LG.matches) return;
-  const box = wordmarkEl.getBoundingClientRect().width;
-  const word = wmWord.getBoundingClientRect().width;
-  if (box < 1 || word < 1) return;
-  const size = parseFloat(getComputedStyle(wmWord).fontSize);
-  const target = (size / remPx()) * (box * 0.975) / word;
-  document.documentElement.style.setProperty("--text-wordmark", target.toFixed(4) + "rem");
-}
-LG.addEventListener("change", fitWordmark);
-
-document.fonts.ready.then(() => {
-  fitWordmark();
-  const base = Math.max(0, 1780 - performance.now());
-  wmEntrances.forEach((e, i) => animate(e, wmFrom, wmTo, "soft", base + i * 90));
-}).catch(() => {
-  wmEntrances.forEach(e => applyProps(e, wmFrom, wmTo, 1, true));
-});
-
-/* ===========================================================================
-   9. PARALLAX MEDIA
-   =========================================================================== */
-const PARALLAX_RANGE = {
-  "center":       [-8.3333, 8.3333],
-  "start":        [0, 10],
-  "start-raised": [0, 8.3333]
-};
-document.querySelectorAll("[data-parallax]").forEach(pm => {
-  const layer = pm.querySelector(".pm-layer");
-  const range = PARALLAX_RANGE[pm.dataset.anchor || "center"] || PARALLAX_RANGE.center;
-  const start = pm.dataset.start || "top bottom";
-  const end = pm.dataset.end || "bottom top";
-  addScrub(pm, start, end, p => {
-    layer.style.transform = "translateY(" + lerp(range[0], range[1], p).toFixed(4) + "%)";
-  });
-});
-
-/* ===========================================================================
-   10. THE PRELOADER
-   =========================================================================== */
-(function preloader() {
-  const curtain = document.getElementById("curtain");
-  const countEl = document.getElementById("curtain-count");
-  const countSpring = new Spring(SPRINGS["curtain-count"], 0);
-  const openSpring = new Spring(SPRINGS["curtain-open"], 0);
-  let scheduled = false, removed = false;
-
-  document.documentElement.classList.add("is-locked");
-  window.scrollTo(0, 0);
-
-  const writeClip = t => {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const w = vw * t, h = vh * t;
-    const x = (vw - w) / 2, y = (vh - h) / 2;
-    const r = Math.min(6 * remPx() * (1 - t), w / 2, h / 2);
-    curtain.style.clipPath =
-      'path(evenodd, "M0,0 H' + vw + ' V' + vh + ' H0 Z ' +
-      'M' + (x + r) + ',' + y + ' H' + (x + w - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (x + w) + ',' + (y + r) + ' ' +
-      'V' + (y + h - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (x + w - r) + ',' + (y + h) + ' ' +
-      'H' + (x + r) + ' A' + r + ',' + r + ' 0 0 1 ' + x + ',' + (y + h - r) + ' ' +
-      'V' + (y + r) + ' A' + r + ',' + r + ' 0 0 1 ' + (x + r) + ',' + y + ' Z")';
-  };
-  writeClip(0); /* solid while the counter runs */
-
-  const stop = ticker.add((now, delta) => {
-    if (removed) return;
-    const byTime = Math.min(1, now / PRELOADER_MINIMUM_MS);
-    const loaded = document.readyState === "complete" ? 1 : 0.85;
-    const progress = Math.min(byTime, loaded);
-    countSpring.set(progress);
-
-    const count = countSpring.step(delta);
-    const open = openSpring.step(delta);
-
-    countEl.textContent = Math.round(count * 100) + "%";
-    countEl.style.left = (count * 100).toFixed(2) + "%";
-    countEl.style.transform =
-      "translate(" + (-count * 100).toFixed(2) + "%, " +
-      (Math.min(1, open * 1.6) * 100).toFixed(2) + "%)";
-
-    writeClip(Math.min(1, open * 1.06));
-
-    if (!scheduled && progress >= 1 && countSpring.settled) {
-      scheduled = true;
-      setTimeout(() => {
-        openSpring.set(1);
-        document.documentElement.classList.remove("is-locked");
-        smoothTarget = window.scrollY;
-        wakeScrubs(300);
-      }, PRELOADER_HOLD_MS);
-      setTimeout(() => {
-        removed = true;
-        curtain.remove();
-        stop();
-      }, PRELOADER_HOLD_MS + PRELOADER_EXIT_MS);
-    }
-  }, () => 0);
-})();
-
-/* ===========================================================================
-   11. THE COUNTING STATISTICS
-   =========================================================================== */
-document.querySelectorAll("[data-count]").forEach(dt => {
-  const raw = dt.dataset.count;
-  const target = parseFloat(raw);
-  if (!isFinite(target)) return;                      /* non-numeric: plain text */
-  const decimals = (raw.split(".")[1] || "").length;
-
-  const paint = p => {
-    dt.textContent = (target * p).toFixed(decimals);
-    const remaining = 1 - p;
-    dt.style.filter = remaining < 0.01 ? "none" : "blur(" + (remaining * 0.75).toFixed(4) + "rem)";
-    dt.style.opacity = String(Math.min(1, 0.15 + p * 1.6));
-  };
-  paint(0);
-
-  onceInView(dt, () => {
-    if (REDUCED) { paint(1); return; }
-    const spring = new Spring(SPRINGS.counter, 0);
-    spring.set(1);
-    const stop = ticker.add((now, delta) => {
-      paint(spring.step(delta));
-      if (spring.settled) stop();
-    }, () => 0);
-  });
-});
-
-/* ===========================================================================
-   12. NAV — burger panel below lg
-   =========================================================================== */
-(function navMenu() {
-  const burger = document.getElementById("burger");
-  const panel = document.getElementById("nav-panel");
-  let cancel = null;
-  const close = () => {
-    if (burger.getAttribute("aria-expanded") !== "true") return;
-    burger.setAttribute("aria-expanded", "false");
-    panel.hidden = true;
-    if (cancel) { cancel(); cancel = null; }
-  };
-  burger.addEventListener("click", () => {
-    const open = burger.getAttribute("aria-expanded") === "true";
-    if (open) { close(); return; }
-    burger.setAttribute("aria-expanded", "true");
-    panel.hidden = false;
-    cancel = animate(panel, { opacity: 0, y: -8 }, { opacity: 1, y: 0 }, "snappy", 0);
-  });
-  panel.addEventListener("click", e => { if (e.target.closest("a")) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  LG.addEventListener("change", close);
-})();
-
-/* ===========================================================================
-   13. THE CONTACT FORM
-   =========================================================================== */
-document.getElementById("contact-form").addEventListener("submit", e => {
-  e.preventDefault();
-});
-
-/* ===========================================================================
-   14. THE TURNTABLE — a video advanced frame by frame, never play()ed
-   =========================================================================== */
-(function turntable() {
-  const host = document.getElementById("turntable");
-  const video = document.getElementById("turntable-video");
-  const scrubber = document.getElementById("scrubber");
-  const track = document.getElementById("scrub-track");
-  const handle = document.getElementById("scrub-handle");
-
-  /* P.J. Keating publish no all-keyframe MP4, so the panel currently carries a
-     still clip and there is nothing to advance frame by frame. The engine below
-     is untouched and re-arms the moment a <video id="turntable-video"> and the
-     scrubber markup are put back into the panel. */
-  if (!host || !video || !scrubber || !track || !handle) return;
-
-  const KEY_STEP = 1 / 24;
-  const FLICK_DAMPING = 0.14;
-  const SEEK_EPSILON = 1 / 240;
-  const SEEK_INTERVAL_MS = 1000 / 30;
-  const MAX_DELTA_MS = 100;
-  const AUTO_END = 0.9995;
-  const PLAY_SPEED = 2.2;
-  const RATE = 1;
-  const wrap = v => ((v % 1) + 1) % 1;
-
-  const drag = new Spring(SPRINGS.drag, 0);
-  let duration = 0, autoPhase = 0, scrubPhase = null, phase = 0;
-  let playing = false, dragging = false, lastSeek = 0, stop = null;
-
-  video.addEventListener("loadedmetadata", () => {
-    duration = video.duration || 0;
-    /* paint the first frame without ever calling play() */
-    try { video.currentTime = SEEK_EPSILON; } catch (e) {}
-  });
-  video.addEventListener("error", () => assetError(
-    video.currentSrc || video.src,
-    "the turntable needs an all-keyframe MP4 at this URL."
-  ), { once: true });
-
-  function frame(now, delta) {
-    const d = Math.min(delta, MAX_DELTA_MS);
-    if (duration > 0 && playing && autoPhase < AUTO_END && scrubPhase === null) {
-      autoPhase = Math.min(AUTO_END, autoPhase + (RATE * PLAY_SPEED * (d / 1000)) / duration);
-    }
-    drag.step(d);
-
-    /* a held scrubber is authoritative: clamped, not wrapped */
-    phase = scrubPhase !== null ? scrubPhase : wrap(autoPhase + drag.value);
-    handle.style.left = (phase * 100).toFixed(3) + "%";   /* every frame, unthrottled */
-
-    const idle = (!playing || autoPhase >= AUTO_END) && drag.settled && scrubPhase === null && !dragging;
-
-    seek: {
-      if (duration <= 0) break seek;
-      if (now - lastSeek < SEEK_INTERVAL_MS) break seek;
-      lastSeek = now;
-      if (video.seeking) break seek;   /* never queue a second seek */
-      const next = phase * duration;
-      if (Math.abs(video.currentTime - next) > SEEK_EPSILON) {
-        try { video.currentTime = next; } catch (e) {}
-      }
-    }
-
-    if (idle && stop) { stop(); stop = null; }
-  }
-
-  function ensureLoop() { if (!stop) stop = ticker.add(frame, () => 0); }
-
-  /* plays itself through once, starting when it scrolls into view */
-  onceInView(host, () => {
-    if (REDUCED) { autoPhase = AUTO_END; ensureLoop(); return; }
-    playing = true;
-    ensureLoop();
-  });
-
-  /* --- dragging the surface --------------------------------------------- */
-  let lastX = 0, lastT = 0, velocity = 0;
-  host.addEventListener("pointerdown", e => {
-    if (e.target.closest("#scrubber")) return;
-    dragging = true; playing = false;            /* taking hold cancels the playthrough */
-    lastX = e.clientX; lastT = performance.now(); velocity = 0;
-    host.classList.add("is-grabbing");
-    try { host.setPointerCapture(e.pointerId); } catch (err) {}
-    ensureLoop();
-  });
-  host.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const width = host.getBoundingClientRect().width || 1;
-    const dx = e.clientX - lastX;
-    const turns = dx / (width * 1);              /* widthsPerTurn = 1 */
-    const now = performance.now();
-    const dt = Math.max(1, now - lastT);
-    velocity = turns / dt;
-    lastX = e.clientX; lastT = now;
-    drag.set(drag.target - turns);               /* drag right runs it backwards */
-    ensureLoop();
-  });
-  const endDrag = e => {
-    if (!dragging) return;
-    dragging = false;
-    host.classList.remove("is-grabbing");
-    try { host.releasePointerCapture(e.pointerId); } catch (err) {}
-    drag.set(drag.target - velocity * FLICK_DAMPING * 1000);
-    ensureLoop();
-  };
-  host.addEventListener("pointerup", endDrag);
-  host.addEventListener("pointercancel", endDrag);
-
-  /* --- the scrubber ------------------------------------------------------ */
-  const fromEvent = e => {
-    const r = track.getBoundingClientRect();
-    return clamp((e.clientX - r.left) / (r.width || 1), 0, 1);
-  };
-  scrubber.addEventListener("pointerdown", e => {
-    playing = false;
-    scrubPhase = fromEvent(e);
-    try { scrubber.setPointerCapture(e.pointerId); } catch (err) {}
-    ensureLoop();
-  });
-  scrubber.addEventListener("pointermove", e => {
-    if (scrubPhase === null) return;
-    scrubPhase = fromEvent(e);
-    ensureLoop();
-  });
-  const endScrub = e => {
-    if (scrubPhase === null) return;
-    const landed = scrubPhase;
-    scrubPhase = null;
-    autoPhase = landed - drag.value;             /* rebase so the frame does not jump */
-    try { scrubber.releasePointerCapture(e.pointerId); } catch (err) {}
-    scrubber.setAttribute("aria-valuenow", String(Math.round(landed * 100)));
-    ensureLoop();
-  };
-  scrubber.addEventListener("pointerup", endScrub);
-  scrubber.addEventListener("pointercancel", endScrub);
-  scrubber.addEventListener("keydown", e => {
-    let step = 0;
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") step = KEY_STEP;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -KEY_STEP;
-    else if (e.key === "Home") { e.preventDefault(); playing = false; autoPhase = -drag.value; scrubber.setAttribute("aria-valuenow", "0"); ensureLoop(); return; }
-    else return;
-    e.preventDefault();
-    playing = false;
-    autoPhase += step;
-    scrubber.setAttribute("aria-valuenow", String(Math.round(wrap(autoPhase + drag.value) * 100)));
-    ensureLoop();
-  });
-})();
-
-/* ===========================================================================
-   15. THE PIXEL REVEAL — raw WebGL, one full-screen triangle
-   =========================================================================== */
-(function pixelReveal() {
-  const canvas = document.getElementById("reveal-canvas");
-  const section = document.getElementById("location");
-  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches) return;
-
-  const COLS = 84, ROWS = 56, DECAY = 0.955, RADIUS = 11;
-  const PRELOAD_MARGIN = "600px";
-
-  const VERT = `
-attribute vec2 position;
-varying vec2 vUv;
-void main() {
-  vUv = position * 0.5 + 0.5;
-  gl_Position = vec4(position, 0.0, 1.0);
-}`;
-
-  const FRAG = `
-precision mediump float;
-varying vec2 vUv;
-uniform sampler2D uImage;
-uniform sampler2D uHeat;
-uniform vec2 uGrid;
-uniform vec2 uCoverScale;
-void main() {
-  float heat = texture2D(uHeat, vUv).r;
-  vec2 uv = (vUv - 0.5) * uCoverScale + 0.5;
-  vec4 image = texture2D(uImage, uv);
-  float alpha = smoothstep(0.04, 0.5, heat);
-  gl_FragColor = vec4(image.rgb, image.a * alpha);
-}`;
-
-  let built = false;
-  const buildIO = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting) && !built) { built = true; buildIO.disconnect(); build(); }
-  }, { rootMargin: PRELOAD_MARGIN });
-  buildIO.observe(section);
-
-  function build() {
-    const gl = canvas.getContext("webgl", {
-      alpha: true, premultipliedAlpha: false, antialias: false, depth: false, stencil: false
-    });
-    if (!gl) { assetError((SITE.images && SITE.images.reveal) || "", "WebGL is unavailable, so the reveal cannot run."); return; }
-
-    const compile = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-      return s;
-    };
-    const program = gl.createProgram();
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(program);
-    gl.useProgram(program);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, "position");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-    const uImage = gl.getUniformLocation(program, "uImage");
-    const uHeat = gl.getUniformLocation(program, "uHeat");
-    const uGrid = gl.getUniformLocation(program, "uGrid");
-    const uCover = gl.getUniformLocation(program, "uCoverScale");
-    gl.uniform1i(uImage, 0);
-    gl.uniform1i(uHeat, 1);
-    gl.uniform2f(uGrid, COLS, ROWS);
-
-    /* heat texture — NEAREST, so the grid's own cells are the pixels */
-    const heatTex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, heatTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    const imageTex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, imageTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    let imageAspect = 1, ready = false;
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      imageAspect = img.naturalWidth / img.naturalHeight;
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, imageTex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
-      try {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        ready = true;
-      } catch (err) {
-        assetError(img.src, "the texture upload was rejected — the image needs crossorigin and CORS headers.");
-      }
-      resize();
-    };
-    img.onerror = () => assetError(img.src, "the reveal overlay could not be fetched.");
-    img.src = (SITE.images && SITE.images.reveal) || PJK + "513A0934.jpg";
-
-    const heat = new Float32Array(COLS * ROWS);
-    const bytes = new Uint8Array(COLS * ROWS * 4);
-    let cw = 0, ch = 0;
-
-    function resize() {
-      const r = canvas.getBoundingClientRect();
-      const dpr = 1.0;                    /* quantised to 84×56; more pixels show nothing */
-      const w = Math.max(1, Math.round(r.width * dpr));
-      const h = Math.max(1, Math.round(r.height * dpr));
-      if (w === cw && h === ch) return;
-      cw = w; ch = h;
-      canvas.width = w; canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      const ca = w / h;
-      if (ca > imageAspect) gl.uniform2f(uCover, 1, imageAspect / ca);
-      else gl.uniform2f(uCover, ca / imageAspect, 1);
-    }
-    window.addEventListener("resize", resize);
-
-    /* the stationary-cursor trap: a synthesised move at the same point is not a move */
-    let px = 0, py = 0, moved = false, prevX = null, prevY = null;
-    window.addEventListener("pointermove", e => {
-      if (e.clientX === prevX && e.clientY === prevY) return;
-      prevX = e.clientX; prevY = e.clientY;
-      px = e.clientX; py = e.clientY; moved = true;
-    }, { passive: true });
-
-    let visible = false, stop = null;
-    const drawIO = new IntersectionObserver(entries => {
-      for (const e of entries) visible = e.isIntersecting;
-      if (visible && !document.hidden) {
-        if (!stop) stop = ticker.add(tick, () => FRAME_BUDGET);
-      } else {
-        if (stop) { stop(); stop = null; }
-        heat.fill(0);                    /* leave cold, arrive cold */
-      }
-    }, { rootMargin: "10%" });
-    drawIO.observe(section);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && stop) { stop(); stop = null; }
-      else if (!document.hidden && visible && !stop) stop = ticker.add(tick, () => FRAME_BUDGET);
-    });
-
-    function tick() {
-      if (!ready) return;
-      resize();
-
-      let splat = null;
-      if (moved) {
-        moved = false;
-        const r = canvas.getBoundingClientRect();     /* one rect read per frame */
-        const u = (px - r.left) / (r.width || 1);
-        const v = (py - r.top) / (r.height || 1);
-        if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {
-          splat = { col: u * COLS, row: (1 - v) * ROWS };
-        }
-      }
-
-      let peak = 0;
-      for (let i = 0; i < heat.length; i++) {
-        const h = heat[i] * DECAY;
-        heat[i] = h;
-        if (h > peak) peak = h;
-      }
-
-      if (splat) {
-        const c0 = Math.max(0, Math.floor(splat.col - RADIUS));
-        const c1 = Math.min(COLS - 1, Math.ceil(splat.col + RADIUS));
-        const r0 = Math.max(0, Math.floor(splat.row - RADIUS));
-        const r1 = Math.min(ROWS - 1, Math.ceil(splat.row + RADIUS));
-        for (let r = r0; r <= r1; r++) {
-          for (let c = c0; c <= c1; c++) {
-            const dx = c - splat.col, dy = r - splat.row;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const falloff = 1 - dist / RADIUS;
-            if (falloff <= 0) continue;
-            const i = r * COLS + c;
-            const h = Math.min(1, heat[i] + falloff * falloff * 0.34);
-            heat[i] = h;
-            if (h > peak) peak = h;
-          }
-        }
-      }
-
-      if (peak < 0.002 && !splat) return;   /* nothing to show — skip upload and draw */
-
-      for (let i = 0; i < heat.length; i++) {
-        const b = Math.round(clamp(heat[i], 0, 1) * 255);
-        const o = i * 4;
-        bytes[o] = b; bytes[o + 1] = 0; bytes[o + 2] = 0; bytes[o + 3] = 255;
-      }
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, heatTex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);   /* global GL state — reset it every time */
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, COLS, ROWS, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
-
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-  }
-})();
-
-/* ===========================================================================
-   16. THE 3D MARK — matte black metal, travelling the audience section
-   =========================================================================== */
-(function mark3d() {
-  const host = document.getElementById("mark-host");
-  const section = document.getElementById("audience");
-
-  /* the plate's edges take the brand red straight from the block at the top */
-  const brandRed = () => parseInt(((SITE.brand && SITE.brand.red) || "#cf3931").replace("#", ""), 16);
-
-  const CAMERA_FOV = 35, CAMERA_Z = 4.2, HEIGHT_RATIO = 0.127;
-  const TURNS = 2, CHASE_TAU = 0.12, EPSILON = 0.0004;
-  const PRELOAD_MARGIN = "800px";
-
-  let loading = false;
-  const loadIO = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting) && !loading) { loading = true; loadIO.disconnect(); start(); }
-  }, { rootMargin: PRELOAD_MARGIN });
-  loadIO.observe(section);
-
-  async function start() {
-    let THREE, RoomEnvironment;
-    try {
-      THREE = await import("three");
-      ({ RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js"));
-    } catch (err) {
-      assetError("https://unpkg.com/three@0.185.0/", "three.js could not be fetched, so the 3D mark is absent.");
-      return;
-    }
-
-    const isMobile = TIER === "mobile";
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: !isMobile,
-      stencil: false,
-      powerPreference: TIER === "desktop" ? "high-performance" : "default"
-    });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    const prCap = isMobile ? 1.0 : TIER === "tablet" ? 1.25 : 1.5;
-    renderer.setPixelRatio(Math.max(0.75, Math.min(window.devicePixelRatio || 1, prCap)));
-    renderer.domElement.setAttribute("aria-hidden", "true");
-    host.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 100);
-    camera.position.z = CAMERA_Z;
-    const visibleHeight = 2 * CAMERA_Z * Math.tan((CAMERA_FOV / 2) * Math.PI / 180);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
-    key.position.set(2.5, 3, 2.5);
-    scene.add(key);
-
-    const pivot = new THREE.Group();
-    scene.add(pivot);
-
-    function resize() {
-      const w = host.clientWidth || 1, h = host.clientHeight || 1;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, true);   /* updateStyle on: the backing store is bigger than the box */
-    }
-    resize();
-    window.addEventListener("resize", () => { resize(); primed = false; });
-
-    /* The logo PNG is transparent; composite it onto white first so the plate
-       faces read as printed rather than punched through. */
-    function logoTexture() {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          const pad = 0.12;
-          const c = document.createElement("canvas");
-          c.width = 512;
-          c.height = Math.round(512 * (img.naturalHeight / img.naturalWidth));
-          const g = c.getContext("2d");
-          g.fillStyle = "#ffffff";
-          g.fillRect(0, 0, c.width, c.height);
-          const iw = c.width * (1 - pad * 2), ih = iw * img.naturalHeight / img.naturalWidth;
-          g.drawImage(img, (c.width - iw) / 2, (c.height - ih) / 2, iw, ih);
-          const tex = new THREE.CanvasTexture(c);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = 4;
-          resolve({ tex, aspect: img.naturalWidth / img.naturalHeight });
-        };
-        img.onerror = () => reject(new Error(img.src));
-        img.src = (SITE.images && SITE.images.logo) || PJK + "assets/images/logos/pj-keating-logo-small.png";
-      });
-    }
-
-    let modelHeight = 0, ready = false;
-    logoTexture().then(({ tex, aspect }) => {
-      /* brand-red matte metal on the edges, the logo plate on the faces */
-      const edge = new THREE.MeshStandardMaterial({
-        color: brandRed(), metalness: 1, roughness: 0.62, envMapIntensity: 1.1
-      });
-      const face = new THREE.MeshStandardMaterial({
-        map: tex, color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 1.1
-      });
-      const h = visibleHeight * HEIGHT_RATIO;
-      const w = h * aspect;
-      const d = h * 0.16;
-      const plate = new THREE.Mesh(
-        new THREE.BoxGeometry(w, h, d),
-        [edge, edge, edge, edge, face, face]   /* +x -x +y -y +z -z */
-      );
-      modelHeight = h;
-      pivot.add(plate);
-
-      renderer.compile(scene, camera);   /* prewarm, while it is still off screen */
-      renderer.render(scene, camera);
-      ready = true;
-      if (REDUCED) { drawOnce(); return; }
-      if (visible && !document.hidden) resume();
-    }).catch(err => {
-      assetError(String(err.message || err), "the 3D mark's logo texture could not be fetched.");
-    });
-
-    let angle = 0, offsetY = 0, lastAngle = NaN, lastOffset = NaN, primed = false;
-    let stop = null, visible = false;
-
-    function targets() {
-      const p = progressOf(section, "top bottom", "bottom top");
-      return {
-        angle: p * TURNS * Math.PI * 2,
-        offset: (0.5 - p) * (visibleHeight + modelHeight * 2)   /* enter above, leave below */
-      };
-    }
-    function drawOnce() {
-      const t = targets();
-      angle = t.angle; offsetY = t.offset; primed = true;
-      pivot.rotation.y = angle; pivot.position.y = offsetY;
-      renderer.render(scene, camera);
-    }
-    function frame(now, delta) {
-      if (!ready) return;
-      const t = targets();
-      if (!primed) { primed = true; angle = t.angle; offsetY = t.offset; }
-      else {
-        const k = delta > 0 ? 1 - Math.exp(-(delta / 1000) / CHASE_TAU) : 1;
-        angle += (t.angle - angle) * k;
-        offsetY += (t.offset - offsetY) * k;
-      }
-      if (Math.abs(angle - lastAngle) < EPSILON && Math.abs(offsetY - lastOffset) < EPSILON) return;
-      lastAngle = angle; lastOffset = offsetY;
-      pivot.rotation.y = angle; pivot.position.y = offsetY;
-      renderer.render(scene, camera);
-    }
-    function resume() {
-      if (stop || REDUCED) return;
-      primed = false;                    /* scroll kept moving while we were gated off */
-      stop = ticker.add(frame, () => FRAME_BUDGET);
-    }
-    function pause() { if (stop) { stop(); stop = null; } }
-
-    /* mount once and never unmount — only the draw is gated */
-    const drawIO = new IntersectionObserver(entries => {
-      for (const e of entries) visible = e.isIntersecting;
-      if (visible && !document.hidden && ready) { if (REDUCED) drawOnce(); else resume(); }
-      else pause();
-    }, { rootMargin: "10%" });
-    drawIO.observe(section);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pause();
-      else if (visible && ready && !REDUCED) resume();
-    });
-  }
-})();
-
-/* first paint of every scrubbed value */
-runScrubs();
-wakeScrubs(300);
-</script>
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="f-brand">
+      <img class="brand-mark is-invert" src="https://www.pjkeating.com/hubfs/assets/images/logos/pj-keating-logo-small.png" alt="P.J. Keating Company" width="200" height="58"
+           onerror="this.classList.add('is-missing')">
+      <span class="brand-fallback is-invert" aria-hidden="true">P.J. <strong>KEATING</strong></span>
+      <p class="f-blurb">The primary supplier of asphalt, aggregates, recycled products and construction
+        services in Massachusetts and Central Rhode Island. A CRH Company.</p>
+      <address class="f-address">
+        998 Reservoir Road<br>
+        Lunenburg, MA 01462<br>
+        <a href="tel:+19785825200">978-582-5200</a> &middot;
+        <a href="tel:+18004414119">800-441-4119</a>
+      </address>
+    </div>
+    <div class="f-cols">
+      <div class="f-col">
+        <h2 class="f-title">Products &amp; Services</h2>
+        <ul><li><a href="/products/crushed-stone-base-materials/">Aggregates</a></li><li><a href="/products/asphalt/">Asphalt</a></li><li><a href="/products/recycle/">Recycled Products</a></li><li><a href="/products/construction-services/">Construction Services</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h2 class="f-title">Company</h2>
+        <ul><li><a href="/about/">About Us</a></li><li><a href="/about/our-story/">Our Story</a></li><li><a href="/locations/">Locations</a></li><li><a href="/careers/">Careers</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h2 class="f-title">Resources</h2>
+        <ul><li><a href="/resources/materials-calculators/">Materials Calculators</a></li><li><a href="/resources/product-data-sheets/">Product Data Sheets</a></li><li><a href="/contact-us/">Contact Us</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 P.J. Keating Company. All rights reserved.</p>
+    <p class="f-values">Safety &middot; Quality &middot; Integrity</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

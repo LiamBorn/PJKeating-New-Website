@@ -1,0 +1,15 @@
+{
+  "name": "pjkeating-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for P.J. Keating — asphalt, aggregates, recycled products and construction services.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "clean": "node build.mjs --clean",
+    "start": "node build.mjs && python3 -m http.server 8391"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
